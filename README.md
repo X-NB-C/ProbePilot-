@@ -10,9 +10,48 @@
 > 本项目正处于大赛高频迭代与真机实测打磨阶段。为保持研发节奏并方便电子爱好者与工程师**零环境配置直接体验最新版本**，本公开仓库现阶段专注于**持续发布 Windows 绿色免安装版安装包（Releases）、版本更新日志（[CHANGELOG.md](CHANGELOG.md)）与使用文档**。  
 > **完整工程源码**将在赛事评审与最终开源节点统一公开，欢迎点击右上角 **Star ⭐** 持续追踪每日迭代进度，也欢迎在 Issues 反馈体验建议！
 
+<p align="center">
+  <img src="assets/demo_overview.gif" alt="ProbePilot 实机联调与功能演示动图" width="92%" />
+  <br />
+  <sub>▲ 实机演示动图：1:1 嘉立创 PCB 实图导览 → 伴随驾驶舱 2D/3D 实时分屏联动 → UT61E+ 异常拦截与 AI 红框溯源 → 立创商城实时现货平替</sub>
+</p>
+
 ---
 
-## 1. 一键下载与 30 秒上手（无需安装 Python）
+## 1. 实机界面与联调效果一览
+
+<table>
+  <tr>
+    <th width="50%" align="center">① 1:1 嘉立创 PCB 实图 + 红/黑表笔防错导览</th>
+    <th width="50%" align="center">② 伴随驾驶舱 ↔ 原版嘉立创 EDA 实时分屏联动</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="assets/01_workbench_1to1_pcb.jpg"><img src="assets/01_workbench_1to1_pcb.jpg" alt="1:1 PCB 实图与表笔导览" width="100%" /></a></td>
+    <td align="center"><a href="assets/02_companion_eda_linkage.jpg"><img src="assets/02_companion_eda_linkage.jpg" alt="伴随模式与嘉立创EDA实时联动" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">③ UT61E+ 短路/反接拦截 + AI 沿网表红框溯源</th>
+    <th width="50%" align="center">④ BOM 余量体检 + 立创商城实时库存/价格平替</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="assets/03_ut61e_ai_diagnosis.jpg"><img src="assets/03_ut61e_ai_diagnosis.jpg" alt="UT61E+实测报警与AI红框溯源" width="100%" /></a></td>
+    <td align="center"><a href="assets/04_lcsc_bom_substitute.jpg"><img src="assets/04_lcsc_bom_substitute.jpg" alt="立创商城实时现货平替" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">⑤ 内置 AI 顶层丝印自由绘图 + 只读审板实测（0 DRC）</th>
+    <th width="50%" align="center">⑥ 开源验证板 <code>ProbePilot_Case02_ESP32</code> 3D 实图</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="assets/05_ai_silkscreen_heart.jpg"><img src="assets/05_ai_silkscreen_heart.jpg" alt="AI丝印自由绘图实测" width="100%" /></a></td>
+    <td align="center"><a href="assets/06_esp32_3d_render.jpg"><img src="assets/06_esp32_3d_render.jpg" alt="ESP32验证板3D渲染" width="100%" /></a></td>
+  </tr>
+</table>
+
+> 💡 点击任意图片可查看大图；所有展示均为本地实机运行真实截屏与嘉立创 EDA Pro V4.1.128 实时渲染画面。
+
+---
+
+## 2. 一键下载与 30 秒上手（无需安装 Python）
 
 ### 下载最新版本
 前往右侧 **[Releases 页面](https://github.com/X-NB-C/ProbePilot-/releases)**（或直接点击本仓 [`releases/`](releases/) 目录）下载最新发行包：
@@ -33,7 +72,7 @@
 
 ---
 
-## 2. 为什么做 ProbePilot？
+## 3. 为什么做 ProbePilot？
 
 硬件工程师和电子爱好者打样回板、或复刻开源工程时，最耗时间且最容易烧板的环节往往不是画图，而是**“上电调试与排障无从下手”**：
 * 不知道先测哪些测试点、冷测阻值/上电电压/纹波基准是多少；
@@ -45,7 +84,7 @@
 
 ---
 
-## 3. 核心功能一览
+## 4. 核心功能一览
 
 ### ① 嘉立创EDA 全格式解析 + 2D 1:1 实图 / 3D 伴随驾驶舱
 * **全格式兼容**：支持嘉立创EDA V4 **`.epro2` / `.epru`**、V3 **`.epro` / `.eprj3`**、第三方开发板 **通用 PDF 原理图**，以及**实时同步正在运行的嘉立创EDA专业版会话**。
@@ -71,7 +110,7 @@
 
 ---
 
-## 4. 可选安装：嘉立创EDA专业版 `.eext` 毫秒级双向联动扩展
+## 5. 可选安装：嘉立创EDA专业版 `.eext` 毫秒级双向联动扩展
 
 除零安装的官方 `lceda-pro` CLI 联动外，推荐导入随包附带的 `extension/probepilot-bridge.eext`，获得 **<50ms 毫秒级双向联动**：
 1. 打开嘉立创EDA专业版 → 顶部菜单 **「高级」→「扩展管理器」** → **「导入扩展」** → 选择 `probepilot-bridge.eext`；
@@ -80,7 +119,7 @@
 
 ---
 
-## 5. 更新日志与迭代计划
+## 6. 更新日志与迭代计划
 
 完整版本迭代记录见 **[CHANGELOG.md](CHANGELOG.md)**。当前重点迭代方向：
 * ✅ `v0.1.0` — 工程解析、安全测试规划、UT61E+ 直连、SWD 控灯与桌面工作台
@@ -90,7 +129,7 @@
 
 ---
 
-## 6. 致谢与参考（Acknowledgments）
+## 7. 致谢与参考（Acknowledgments）
 
 * **嘉立创EDA专业版官方 CLI API 与文档**：感谢嘉立创EDA团队开放 `lceda-pro` CLI 与 `cli-for-ai` 自动化体系，使桌面调试副驾得以与原生工程深度联动。
 * **PCB 工程审板与画图规范思路参考**：ProbePilot 辅助扩展中的只读工程体检分级（P0/P1/P2）、盘中孔/悬空死端等工艺核查维度、DRC 拥堵 2 次熔断及按需领域规范查询等工程思路，参考并受益于社区作者 `staystrongluo-eng` 的开源项目 [`staystrongluo-eng/lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill)。该部分为 ProbePilot 整体功能中的轻量辅助模块，相关在线实时检测与 CLI 交互代码均由 ProbePilot 独立重新设计实现。
