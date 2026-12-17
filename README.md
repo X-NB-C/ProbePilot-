@@ -54,11 +54,9 @@
 ## 2. 一键下载与 30 秒上手（无需安装 Python）
 
 ### 下载最新版本
-前往右侧 **[Releases 页面](https://github.com/X-NB-C/ProbePilot-/releases)**（或直接点击本仓 [`releases/`](releases/) 目录）下载最新发行包：
-* **[`ProbePilot-v0.3.0-win64.zip`](releases/ProbePilot-v0.3.0-win64.zip)**（41.5 MB）— Windows 64 位绿色免安装完整版（内置桌面端 + 全部硬件驱动 + 离线演示案例 + 嘉立创 `.eext` 联动扩展）
+前往右侧 **[Releases 页面](https://github.com/X-NB-C/ProbePilot-/releases)**（或直接点击本仓 [`releases/`](releases/) 目录）下载：
+* **[`ProbePilot-v0.3.0-win64.zip`](releases/ProbePilot-v0.3.0-win64.zip)**（41.5 MB）— **Windows 64 位绿色免安装完整版**（**无需安装 Python、无需安装任何 EDA 插件**，解压双击 `ProbePilot.exe` 即可 100% 正常使用全部功能！）
   * `SHA256`: `C396BD868AA33A296D7E8B518782D155459227DD2112D9A9BDFFF7871A3ADB04`
-* **[`probepilot-bridge.eext`](releases/probepilot-bridge.eext)**（12.5 KB）— 可选安装的嘉立创EDA专业版毫秒级双向联动扩展（压缩包内 `extension/` 目录亦已附带）
-  * `SHA256`: `B1406B9A120F2D0712E1D973F11DF2B38697AB1FAF7EE0FCD7CDFD0C69F187D3`
 
 ### 启动步骤
 1. 将 **`ProbePilot-v0.3.0-win64.zip`** 解压到任意文件夹；
@@ -110,16 +108,23 @@
 
 ---
 
-## 5. 可选安装：嘉立创EDA专业版 `.eext` 毫秒级双向联动扩展
+<details>
+<summary><strong>⚡ 进阶可选：导入 <code>.eext</code> 极速联动扩展（不装亦可 100% 正常使用，点此展开）</strong></summary>
 
-除零安装的官方 `lceda-pro` CLI 联动外，推荐导入随包附带的 `extension/probepilot-bridge.eext`，获得 **<50ms 毫秒级双向联动**：
-1. 打开嘉立创EDA专业版 → 顶部菜单 **「高级」→「扩展管理器」** → **「导入扩展」** → 选择 `probepilot-bridge.eext`；
+<br />
+
+ProbePilot 默认直接通过嘉立创官方 `lceda-pro` CLI 联动，**完全不需要安装任何扩展即可使用全部功能**。  
+如果你希望将点击步骤同步 EDA 高亮的响应进一步压缩至 **`<50ms`**，并开启“在嘉立创 EDA 中点选器件反向同步回工作台”的双向联动，可按需导入随包附带的 [`probepilot-bridge.eext`](releases/probepilot-bridge.eext)（`SHA256`: `B1406B9A120F2D0712E1D973F11DF2B38697AB1FAF7EE0FCD7CDFD0C69F187D3`）：
+
+1. 打开嘉立创EDA专业版 → 顶部菜单 **「高级」→「扩展管理器」** → **「导入扩展」** → 选择安装包 `extension/` 目录里的 `probepilot-bridge.eext`；
 2. 启用 **「ProbePilot 智测领航」** 并勾选 **「外部交互权限」**（仅连接本机 `127.0.0.1:8765`）；
-3. 开启后工作台右上角显示 **`🧩 插件直连`**，点击调试步骤瞬间同步 EDA 画布，在 EDA 中点选器件也可反向定位至工作台。
+3. 开启后工作台右上角显示 **`🧩 插件直连`**，点击调试步骤瞬间同步 EDA 画布。
+
+</details>
 
 ---
 
-## 6. 更新日志与迭代计划
+## 5. 更新日志与迭代计划
 
 完整版本迭代记录见 **[CHANGELOG.md](CHANGELOG.md)**。当前重点迭代方向：
 * ✅ `v0.1.0` — 工程解析、安全测试规划、UT61E+ 直连、SWD 控灯与桌面工作台
@@ -129,7 +134,7 @@
 
 ---
 
-## 7. 致谢与参考（Acknowledgments）
+## 6. 致谢与参考（Acknowledgments）
 
 * **嘉立创EDA专业版官方 CLI API 与文档**：感谢嘉立创EDA团队开放 `lceda-pro` CLI 与 `cli-for-ai` 自动化体系，使桌面调试副驾得以与原生工程深度联动。
 * **PCB 工程审板与画图规范思路参考**：ProbePilot 辅助扩展中的只读工程体检分级（P0/P1/P2）、盘中孔/悬空死端等工艺核查维度、DRC 拥堵 2 次熔断及按需领域规范查询等工程思路，参考并受益于社区作者 `staystrongluo-eng` 的开源项目 [`staystrongluo-eng/lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill)。该部分为 ProbePilot 整体功能中的轻量辅助模块，相关在线实时检测与 CLI 交互代码均由 ProbePilot 独立重新设计实现。
