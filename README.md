@@ -6,16 +6,16 @@
 > `#嘉立创EDA AI生态热身赛` `#嘉立创EDA CLI API` `#AI Agent`
 
 > [!IMPORTANT]
-> **持续迭代开发中（公测安装包发布仓 · 最新版 `v0.4.0` 已发布！）**  
+> **持续迭代开发中（公测安装包发布仓 · 最新版 `v0.4.1` 已发布！）**  
 > 本项目正处于大赛高频迭代与真机实测打磨阶段。为保持研发节奏并方便电子爱好者与工程师**零环境配置直接体验最新版本**，本公开仓库现阶段专注于**持续发布 Windows 绿色免安装版安装包（Releases）、官方宣传片、版本更新日志（[CHANGELOG.md](CHANGELOG.md)）与使用文档**。  
 > **完整工程源码**将在赛事评审与最终开源节点统一公开，欢迎点击右上角 **Star ⭐** 持续追踪迭代进度，也欢迎在 Issues 反馈体验建议！
 
 <p align="center">
-  <a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.0/ProbePilot_Douyin_Opener_20s_1080p.mp4" title="点击观看 / 下载 20 秒 1080P 全高清 3D 宣传片">
-    <img src="assets/v04_promo_cover.jpg" alt="ProbePilot v0.4.0 20秒 1080P 3D 宣传片封面" width="92%" />
+  <a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot_Douyin_Opener_20s_1080p.mp4" title="点击观看 / 下载 20 秒 1080P 全高清 3D 宣传片">
+    <img src="assets/v04_promo_cover.jpg" alt="ProbePilot v0.4.1 20秒 1080P 3D 宣传片封面" width="92%" />
   </a>
   <br />
-  <strong>🎬 <a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.0/ProbePilot_Douyin_Opener_20s_1080p.mp4">点击观看 / 下载 20 秒 1080P 有声 3D 宣传片（MP4 · 19.6 MB）</a></strong>
+  <strong>🎬 <a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot_Douyin_Opener_20s_1080p.mp4">点击观看 / 下载 20 秒 1080P 有声 3D 宣传片（MP4 · 19.6 MB）</a></strong>
 </p>
 
 <p align="center">
@@ -43,20 +43,20 @@
 
 ---
 
-## 1. 一键下载与 30 秒上手（免装 Python · 免装 EDA 插件）
+## 1. 一键下载与 30 秒上手（免装 Python · 免装 EDA 插件 · 无硬件可直接体验）
 
-### 下载最新版本 `v0.4.0`
-前往右侧 **[Releases 页面](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.0)** 直接下载：
-* **[`ProbePilot-v0.4.0-win64.zip`](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.0/ProbePilot-v0.4.0-win64.zip)**（44.5 MB）— **Windows 64 位绿色免安装完整版**（**无需安装 Python、无需安装任何 EDA 插件**，已内置全部 5 套模块化 AI Skills 与图像矢量化引擎，解压双击 `ProbePilot.exe` 即可 100% 正常使用！）
-  * `SHA256`: `68A9E8F18112C44CCB1BD982DEA061F37EF515B4176ABD65B25C2904D1B84015`
-* **[`ProbePilot_Douyin_Opener_20s_1080p.mp4`](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.0/ProbePilot_Douyin_Opener_20s_1080p.mp4)**（19.6 MB）— **20 秒 1080P 有声 3D 宣传片**
+### 下载最新版本 `v0.4.1`
+前往右侧 **[Releases 页面](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1)** 直接下载：
+* **[`ProbePilot-v0.4.1-win64.zip`](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot-v0.4.1-win64.zip)**（53.1 MB）— **Windows 64 位绿色免安装完整版**（**无需安装 Python、无需安装任何 EDA 插件**，已内置 10X 示波器/万用表双模探头切换、真实信号序列、一键首板体检报告导出、全部 5 套 AI Skills 与图像矢量化引擎，解压双击 `ProbePilot.exe` 即可 100% 正常使用！）
+  * `SHA256`: `C7601AEAF31DBBE47A197236B3E6B959B79FE77E950C42CFEDA23BF21D5B4BC9`
+* **[`ProbePilot_Douyin_Opener_20s_1080p.mp4`](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot_Douyin_Opener_20s_1080p.mp4)**（19.6 MB）— **20 秒 1080P 有声 3D 宣传片**
 
 ### 启动步骤
-1. 将 **`ProbePilot-v0.4.0-win64.zip`** 解压到任意文件夹；
+1. 将 **`ProbePilot-v0.4.1-win64.zip`** 解压到任意文件夹；
 2. **直接双击 `ProbePilot.exe`**，程序会自动启动本地服务并打开独立桌面工作台（`http://127.0.0.1:8765`）；
    * 若本机已打开**嘉立创EDA专业版**工程，ProbePilot 会自动同步当前工程与 1:1 PCB 实图；
-   * 点击右上角 **⚙ 设置** 可一键切换 **深色仪器 / 浅色工程室** 双主题，并自由调节 **85%–145% 全局字体大小**；
-   * 也可点击顶部 **「打开工程」** 加载本地 `.epro2` / `.epro` / `.eprj3` / `.pdf` 原理图，或点击 **「演示案例」** 无硬件一键体验。
+   * **无实体外设也能完整体验**：内置正常 / 反接 / 短路 / 纹波 4 套确定性 Replay 仿真夹具 + 虚拟 IO 脉冲演示，加载内置演示案例或你自己的 `.epro2`/`.eprj3`/`.pdf` 即可立刻体验；
+   * 点击左上角 **📄 导出报告** 一键生成离线 HTML / 可打印 PDF / Markdown《首板硬件调试与体检报告》；点击右上角 **⚙ 设置** 可一键切换深/浅双主题并调节 **85%–145% 全局字体**。
 
 > [!NOTE]
 > **Windows SmartScreen 安全提示说明**：独立打包的开源测试版 `.exe` 尚未购买商业代码签名证书，首次双击时 Windows Defender 可能弹出“已保护你的电脑”提醒，点击 **「更多信息」→「仍要运行」** 即可正常启动（每次发版均附带官方 SHA256 校验值供核对）。
@@ -116,16 +116,24 @@
 * **安全工程计算沙箱 + 模块化按需 Skills**：内置 **`engineering_calc`**（IPC-2221 载流线宽、分压电阻、RC 滤波与精确坐标计算）及 5 套按需加载 `skills/*/SKILL.md`（通用 CLI Agent、只读 12 项 PCB 工艺体检、原理图规范与一键美化、照图矢量化绘丝印、Gerber 交付一致性闸门）。
 * **10+ 全球主流模型一键切换**：内置 DeepSeek、通义千问 Qwen、智谱 GLM、Kimi、豆包 Doubao、MiniMax、腾讯混元、Google Gemini、Anthropic Claude、OpenAI 及本地 Ollama（静态网表前缀实现 **90%~97% KV 缓存命中**，API Key 仅存本机永不上传）。
 
-### ② 全新 B/C 双主题旗舰工作台 + 伴随驾驶舱
-* **深/浅双风格一键切换**：德系钛灰暗夜仪器（毫米坐标标尺 + 橘红语义点缀）⇄ 极简陶瓷亮色工程室（亮白外壳 + 高对比深色 PCB 视口），配合 **⚙ 统一设置中心** 支持 **85%–145% 全局字体实时缩放**。
-* **全格式工程兼容**：原生支持嘉立创EDA V4 **`.epro2` / `.epru`**、V3 **`.epro` / `.eprj3`**、通用 **PDF 原理图** 以及**实时同步当前打开的嘉立创EDA会话**；支持 **伴随驾驶舱模式（`Alt+C`）** 与原版 EDA 左右分屏零遮挡。
+### ② 一句话让 AI 操控真实电路板（3 根线 · 免 Keil · 零固件直控 IO）
 
-### ③ 真机仪器与 MCU IO 直控闭环（真机 + 离线 Replay 双模式）
-* **优利德 UT61E+ 万用表免驱直连**：纯 USB-HID 实时读取 DCV / OHM / CONT 并绘制实时采样波形，自动判定**表笔接反高危拦截、对地短路、过压/欠压**；同时支持标准 SCPI 示波器纹波采集。
-* **MCU SWD 烧录口直控 IO & 免 Keil 裸机编烧**：
-  * **无固件接管任意 MCU GPIO & 原子级多路 IO 同步时序引擎**：通过 SWD 直接读写 32 位外设寄存器，同端口一次 BSRR 原子写入，实现零错频多路电平翻转、脉冲激励、二进制编码与自定义帧序列（用于外设驱动、片选/使能信号、硬件激励与状态指示验证，界面与实物板 `<5ms` 锁步同步）；
-  * **免 Keil / 免 GCC 裸机固件编译烧录**：直接根据网表引脚与有效电平生成 ARM Cortex-M Thumb-1 + SysTick 机器码 `.hex` 并经 SWD（J-Link / CMSIS-DAP）一键烧进 Flash 脱机运行。
-* **无硬件离线 Replay 模式**：内置正常/表笔反接/对地短路/纹波超标/IO 驱动故障仿真夹具，无外设亦可完整体验。
+只需用常见的 **CMSIS-DAP / DAPLink / WCH-Link / ST-Link** 把 **`SWDIO` / `SWCLK` / `GND`** 3 根线接到板子烧录口（已适配 **STM32F1 / F4 / F7 / G4 / L4 / H7**、**LKS32** 与 **ESP32 USB-串口**），**不用装 Keil / STM32CubeIDE / GCC、不用写一行 C 代码**——因为内置 AI 已经读懂了你整块板的原理图网表，直接用自然语言跟 AI 对话即可操控物理硬件：
+
+| 你只需对 AI 说一句话 | ProbePilot 底层真实执行动作 |
+| :--- | :--- |
+| *“帮我读下这颗芯片，看看型号和里面有没有程序。”* | **`probe_swd_chip`**：SWD 握手读取 ARM `CPUID`、`DBGMCU_IDCODE` 与 Flash 向量表，秒报真实型号、内核架构与片内程序运行态。 |
+| *“把 PA4 拉高使能外设 / 让 PE9 输出 2Hz 脉冲，测完恢复。”* | **`control_gpio`**：**零固件、不擦 Flash**，自动开启端口 RCC 时钟、配好 GPIO 并向 32 位 **`BSRR` 原子寄存器**写电平或脉冲；说“停止”即释放并恢复原程序。 |
+| *“让 PE9 和 PE10 按 300ms 交替翻转 / 跑二进制计数激励。”* | **`run_gpio_sequence`**：自然语言直译多路毫秒时序帧，同端口单次 32 位 BSRR 原子写入，零错频、界面与实物板 **`<5ms` 锁步同步**。 |
+| *“把这套 IO 时序编译成固件烧进 Flash，拔掉下载器自己跑。”* | **`build_and_flash_gpio_firmware`**：内置纯 Python **ARM Cortex-M Thumb-1 + SysTick 裸机机器码编译器**，1 秒生成约 **230 字节 `.hex`** 经 SWD 烧入 Flash 并复位脱机运行（也支持 `flash_firmware` 直接烧已有 `.hex`/`.bin`）。 |
+| *“别停板子原程序，测一下 PE9 实际频率 / 读下寄存器。”* | **`monitor_gpio_pin` + `read/write_swd_memory`**：无侵入高速采样 `IDR` 实测频率与占空比；安全读写 32 位外设寄存器并回读校验。 |
+
+* **防炸板硬安全护栏**：纯电源/模拟板自动拦截一切 SWD 操作（`NO_MCU_DETECTED`）；底层硬拦截 Flash 控制/选项字节危险地址写入，绝不让 AI 把芯片写锁变砖；未接实物烧录器时自动优雅降级为同频虚拟仿真模式。
+
+### ③ 电源（万用表）⇄ 信号（示波器）双模探头 + 一键首板体检报告
+* **电源与信号严格分治**：冷测与直流供电自动展示 **红/黑万用表双表笔 + UT61E+ USB-HID 实时读数（防接反/防短路高危拦截）**；切到电源纹波、复位沿（`ESP_EN`/`NRST`）、启动电平（`ESP_BOOT`/`BOOT0`）、串口帧（`UART_TX`）、`USB_CC1` 或 MCU IO 时，自动切换 **10X 黄环示波器 CH1 探头 + 鳄鱼地夹 + 深色示波器波形屏**，并按人体工学避开密脚 Type-C 自动落针 0603 电阻/按键/排针大焊盘。
+* **一键导出《首板硬件调试与体检报告》**：自动汇总测试台账、防反接/短路拦截记录、BOM 工程余量体检、SWD 激励、EDA 审板与 AI 排障结论及内嵌 1:1 PCB 实图，一键导出离线 **HTML（支持直接打印 PDF）** 与 **Markdown** 交付文档。
+* **B/C 双主题旗舰工作台 + 全格式兼容**：德系钛灰暗夜仪器 ⇄ 极简陶瓷亮色工程室一键切换，支持 **85%–145% 全局字体缩放**、伴随驾驶舱（`Alt+C`）及 `.epro2` / `.epru` / `.epro` / `.eprj3` / 通用 PDF / 在线 EDA 会话实时同步。
 
 ### ④ BOM 方案余量体检 + 立创商城实时现货平替
 * 自动体检电容耐压降额、限流电流、LDO 压差裕量与扩展库换料费提醒；
@@ -155,8 +163,9 @@ ProbePilot 默认直接通过嘉立创官方 `lceda-pro` CLI 联动，**完全�
 * ✅ `v0.1.0` — 工程解析、安全测试规划、UT61E+ 直连、SWD MCU GPIO 直控与桌面工作台
 * ✅ `v0.2.0` — 伴随驾驶舱模式、免 Keil ARM 裸机编烧、立创实时现货平替闭环、`.eext` 毫秒级直连、97% KV 缓存流式 AI 副驾
 * ✅ `v0.3.0` — 严格只读在线 PCB 工程审板体检（P0/P1/P2）、DRC 拥堵 2 次熔断、无网络丝印自由绘图与按需领域规范库
-* ✅ **`v0.4.0`（当前最新）** — **自主全栈嘉立创 EDA Agent 内核（文档自查 + 万能脚本 + 视觉自检 + 计算沙箱）、全新 B/C 双主题旗舰 UI、全局字体缩放与设置中心、原生多模态照图绘丝印、原理图一键规范美化与 20 秒 1080P 3D 宣传片**
-* 🔄 `v0.5.0`（开发中）— 3 套开源验证板卡全闭环、10+ 全球模型统一基准评测报告与赛事终评完整开源源码发布
+* ✅ `v0.4.0` — 自主全栈嘉立创 EDA Agent 内核（文档自查 + 万能脚本 + 视觉自检 + 计算沙箱）、全新 B/C 双主题旗舰 UI、全局字体缩放与设置中心、原生多模态照图绘丝印、原理图一键规范美化与 20 秒 1080P 3D 宣传片
+* ✅ **`v0.4.1`（当前最新）** — **电源（万用表）⇄ 信号（10X 示波器 CH1）探头与仪表屏双模自动切换、真实关键信号序列自动发现、一键导出《首板硬件调试与体检报告》（HTML/PDF/MD）、AI Agent 规范工具层收敛与防循环熔断**
+* 🔄 `v0.5.0`（开发中）— 泰克实时示波器大窗镜像与按测点自动配表、10+ 全球模型最新型号与流式协议补齐、3 套开源验证板卡全闭环与终评完整开源发布
 
 ---
 
