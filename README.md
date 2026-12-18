@@ -1,9 +1,10 @@
 # ProbePilot（智测领航）— 绿色免安装发行版
 
+> **让不会玩电子的人，拿到硬件，就能实现自己的想法！**  
 > **面向嘉立创EDA 的独立桌面自主 AI 硬件 Agent 与实物联调工作台（AI Agent 赛道）**  
 > 打通 **「嘉立创EDA 自主文档自查与任意脚本操控 — 多模态画布视觉自检 — 2D 1:1 实图/3D 表笔引导 — 万用表/示波器/SWD MCU IO 闭环 — 免 Keil 裸机编烧 — 立创商城实时现货平替」** 端到端硬件开发与调试闭环。
 >
-> `#嘉立创EDA AI生态热身赛` `#嘉立创EDA CLI API` `#AI Agent`
+> `#嘉立创EDA AI生态热身赛` `#嘉立创EDA CLI API` `#AI Agent` · 🎵 **抖音实机日更**：**X的AI硬件怪物房**（抖音号：**`75585365048`**）
 
 > [!IMPORTANT]
 > **持续迭代开发中（公测安装包发布仓 · 最新版 `v0.4.1` 已发布！）**  
@@ -169,7 +170,19 @@ ProbePilot 默认直接通过嘉立创官方 `lceda-pro` CLI 联动，**完全�
 
 ---
 
-## 6. 致谢与参考（Acknowledgments）
+## 6. 关注抖音实机日更与体验交流
+
+项目每天持续更新真机实测与开发进度，欢迎抖音搜索 **`75585365048`** 或扫码关注 **「X的AI硬件怪物房」**，也欢迎在 GitHub [Issues](https://github.com/X-NB-C/ProbePilot-/issues) 提需求与反馈建议：
+
+<p align="center">
+  <img src="assets/douyin_qr.jpg" alt="抖音扫码关注 X的AI硬件怪物房（抖音号：75585365048）" width="240" />
+  <br />
+  <strong>🎵 抖音号：<code>75585365048</code>（X的AI硬件怪物房）</strong>
+</p>
+
+---
+
+## 7. 致谢与参考（Acknowledgments）
 
 * **嘉立创EDA专业版官方 CLI API 与文档**：感谢嘉立创EDA团队开放 `lceda-pro` CLI 与 `cli-for-ai` 自动化体系，使桌面自主硬件 Agent 得以与原生工程深度联动。
 * **PCB 工程审板与画图规范思路参考**：ProbePilot 辅助扩展中的只读工程体检分级（P0/P1/P2）、盘中孔/悬空死端等工艺核查维度、DRC 拥堵 2 次熔断及按需领域规范查询等工程思路，参考并受益于社区作者 `staystrongluo-eng` 的开源项目 [`staystrongluo-eng/lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill)。该部分为 ProbePilot 整体功能中的轻量辅助模块，相关在线实时检测与 CLI 交互代码均由 ProbePilot 独立重新设计实现。
