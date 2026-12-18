@@ -19,9 +19,26 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_v04_promo.gif" alt="ProbePilot v0.4.0 3D 实景演示动图" width="82%" />
+  <img src="assets/gif_01_dualscreen_eda_linkage.gif" alt="ProbePilot × 嘉立创EDA专业版 毫秒级双屏实时联动实机录制" width="98%" />
   <br />
-  <sub>▲ 20 秒宣传片动态预览：3D 精密板卡微距 → 红/黑双表笔精准落针与光学脉冲 → 全新 v0.4 德系钛灰暗夜 / 极简陶瓷亮色双主题工作台实机展示</sub>
+  <sub>▲ <strong>实机零滤镜录制 · 双屏毫秒级实时联动</strong>：左侧 ProbePilot 依次点击电源冷测 → 上电供电 → 纹波 → 复位沿 → UART 串口帧 → USB CC 识别，右侧嘉立创EDA专业版实时同步推镜与红/白焊盘高亮！</sub>
+</p>
+
+<table>
+  <tr>
+    <th width="50%" align="center">⚡ 电源（万用表）⇄ 信号（10X 示波器 CH1）自动切探头</th>
+    <th width="50%" align="center">🛡️ 防接反高危拦截 · B/C 双主题秒切 · 一键导出体检报告</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/gif_02_dmm_vs_scope_switch.gif" alt="万用表与10X示波器探头自动切换动图" width="100%" /></td>
+    <td align="center"><img src="assets/gif_03_safety_themes_report.gif" alt="防接反拦截双主题切换与一键出报告动图" width="100%" /></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/demo_v04_promo.gif" alt="ProbePilot v0.4.0 3D 实景演示动图" width="76%" />
+  <br />
+  <sub>▲ 20 秒 3D 宣传片动态预览：Blender 精密板卡微距 → 红/黑双表笔精准落针与光学脉冲 → 双主题旗舰工作台</sub>
 </p>
 
 ---
