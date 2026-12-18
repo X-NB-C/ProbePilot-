@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag name (e.g. v0.3.0)"
+        description: "Release tag name (e.g. v0.4.0)"
         required: false
-        default: "v0.3.0"
+        default: "v0.4.0"
 
 permissions:
   contents: write
@@ -34,20 +34,27 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: "ProbePilot（智测领航） ${{ steps.meta.outputs.tag }} — Windows 绿色免安装版"
+          name: "ProbePilot（智测领航） ${{ steps.meta.outputs.tag }} — 自主 EDA Agent & 双主题旗舰工作台"
           body: |
             ## ProbePilot（智测领航） ${{ steps.meta.outputs.tag }} — Windows 绿色免安装发行版
 
             > 本项目处于 **嘉立创EDA AI驱动硬件开发工具生态热身赛** 高频迭代开发阶段，持续同步最新绿色免安装版；完整工程源码将在赛事评审前统一开源发布。
 
-            ### 下载与使用（免安装 Python）
-            1. 下载下方 **`ProbePilot-${{ steps.meta.outputs.tag }}-win64.zip`** 并解压到任意目录；
-            2. 双击 **`ProbePilot.exe`**，自动拉起本地服务并打开独立桌面工作台（`http://127.0.0.1:8765`）；
-            3. （可选）在嘉立创EDA专业版「高级 → 扩展管理器 → 导入扩展」导入 **`probepilot-bridge.eext`**，获得 `<50ms` 毫秒级 2D/3D 双向联动。
+            ### 本版本重磅升级（${{ steps.meta.outputs.tag }}）
+            - **全新 B/C 双主题旗舰工业 UI**：支持「德系钛灰暗夜仪器 ⇄ 极简陶瓷亮色工程室」一键切换，内置 **⚙ 统一设置中心** 与 **全局字体实时缩放（85%–145%）**，右侧常驻融合数字仪表波形 + SWD MCU GPIO 控制矩阵 + 停靠式 AI Agent 控制台；
+            - **自主全栈嘉立创 EDA Agent 内核**：新增 **`eda_doc_query`**（实时查官方 `lceda-pro doc api`）+ **`eda_eval_js`**（安全 `--code-file` 万能执行引擎）+ **`eda_capture_canvas`**（多模态画布视觉自检闭环）+ **`engineering_calc`**（安全 IPC-2221/分压/坐标计算沙箱）+ 5 套模块化内置 Skills；
+            - **全厂商原生多模态识图 + 照图矢量化绘丝印 + 一键 A4 原理图美化 + Gerber 交付一致性闸门**；
+            - **防卡死收敛机制 + 流式标签过滤器彻底加固**，零 `<tool_call>`/DSML 标签泄露。
+
+            ### 下载与使用（免安装 Python、免装 EDA 插件）
+            1. 下载下方 **`ProbePilot-${{ steps.meta.outputs.tag }}-win64.zip`**（44.5 MB）并解压到任意目录；
+            2. 直接双击 **`ProbePilot.exe`**，自动拉起本地服务并打开独立桌面工作台（`http://127.0.0.1:8765`）；
+            3. 下方同时附带 **20 秒 1080P 3D 宣传片（`ProbePilot_Douyin_Opener_20s_1080p.mp4`）** 与可选 `<50ms` 极速联动扩展 **`probepilot-bridge.eext`**。
 
             详见仓库 [`README.md`](https://github.com/X-NB-C/ProbePilot-/blob/main/README.md) 与 [`CHANGELOG.md`](https://github.com/X-NB-C/ProbePilot-/blob/main/CHANGELOG.md)。
 
-            `#嘉立创EDA AI生态热身赛` `#AI Agent`
+            `#嘉立创EDA AI生态热身赛` `#嘉立创EDA CLI API` `#AI Agent`
           files: |
-            releases/ProbePilot-*.zip
+            releases/ProbePilot-${{ steps.meta.outputs.tag }}-win64.zip
             releases/probepilot-bridge.eext
+            releases/ProbePilot_Douyin_Opener_20s_1080p.mp4
