@@ -1,0 +1,75 @@
+name: Publish verified Windows package
+
+on:
+  push:
+    branches: [main]
+    paths: ['releases/current.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-win64
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Assemble the public package and check its contents
+        id: package
+        shell: python
+        run: |
+          import hashlib, json, os, re, shutil, zipfile
+          from pathlib import Path
+          root = Path("releases")
+          meta = json.loads((root / "current.json").read_text("utf-8"))
+          tag = meta["version"]
+          count = meta["parts"]
+          if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag) or not 1 <= count <= 100:
+              raise ValueError("Invalid release manifest")
+          package = Path(f"ProbePilot-{tag}-win64.zip")
+          with package.open("xb") as out:
+              for n in range(1, count+1):
+                  with (root / tag / f"{package.name}.{n:03d}").open("rb") as src:
+                      shutil.copyfileobj(src, out)
+          digest = hashlib.sha256(package.read_bytes()).hexdigest()
+          if package.stat().st_size != meta["size"] or digest != meta["sha256"]:
+              raise ValueError("Windows ZIP failed integrity check")
+          with zipfile.ZipFile(package) as z:
+              for name in ("ProbePilot.exe", "ProbePilot-Offline.html", "LICENSE",
+                           "_internal/probepilot/desktop/static/index.html", "extension/probepilot-bridge.eext"):
+                  z.getinfo(name)
+              if tag.encode() not in z.read("README.md") or z.testzip() is not None:
+                  raise ValueError("Wrong version or corrupt ZIP")
+          Path(str(package)+".sha256").write_text(f"{digest}  {package.name}\n", encoding="ascii")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"tag={tag}", file=out)
+              print(f"package={package.name}", file=out)
+
+      - name: Create a new release with verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.package.outputs.tag }}
+          PACKAGE: ${{ steps.package.outputs.package }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Refusing to overwrite $TAG"
+            exit 1
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" \
+            --title "ProbePilot 智测领航 $TAG · Windows 64 位" \
+            --notes-file "releases/$TAG/notes.md" \
+            "$PACKAGE" "$PACKAGE.sha256" releases/probepilot-bridge.eext \
+            releases/ProbePilot-90s.mp4 releases/ProbePilot-90s.srt
+          gh release download "$TAG" -p "$PACKAGE" --dir verify
+          cmp "$PACKAGE" "verify/$PACKAGE"
+
