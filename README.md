@@ -1,194 +1,116 @@
-# ProbePilot（智测领航）— 绿色免安装发行版
-
-> **让不会玩电子的人，拿到硬件，就能实现自己的想法！**  
-> **面向嘉立创EDA 的独立桌面自主 AI 硬件 Agent 与实物联调工作台（AI Agent 赛道）**  
-> 打通 **「嘉立创EDA 自主文档自查与任意脚本操控 — 多模态画布视觉自检 — 2D 1:1 实图/3D 表笔引导 — 万用表/示波器/SWD MCU IO 闭环 — 免 Keil 裸机编烧 — 立创商城实时现货平替」** 端到端硬件开发与调试闭环。
->
-> `#嘉立创EDA AI生态热身赛` `#嘉立创EDA CLI API` `#AI Agent` · 🎵 **抖音实机日更**：**X的AI硬件怪物房**（抖音号：**`75585365048`**）
-
-> [!IMPORTANT]
-> **持续迭代开发中（公测安装包发布仓 · 最新版 `v0.4.1` 已发布！）**  
-> 本项目正处于大赛高频迭代与真机实测打磨阶段。为保持研发节奏并方便电子爱好者与工程师**零环境配置直接体验最新版本**，本公开仓库现阶段专注于**持续发布 Windows 绿色免安装版安装包（Releases）、官方宣传片、版本更新日志（[CHANGELOG.md](CHANGELOG.md)）与使用文档**。  
-> **完整工程源码**将在赛事评审与最终开源节点统一公开，欢迎点击右上角 **Star ⭐** 持续追踪迭代进度，也欢迎在 Issues 反馈体验建议！
-
 <p align="center">
-  <a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot_Douyin_Opener_20s_1080p.mp4" title="点击观看 / 下载 20 秒 1080P 全高清 3D 宣传片">
-    <img src="assets/v04_promo_cover.jpg" alt="ProbePilot v0.4.1 20秒 1080P 3D 宣传片封面" width="92%" />
-  </a>
-  <br />
-  <strong>🎬 <a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot_Douyin_Opener_20s_1080p.mp4">点击观看 / 下载 20 秒 1080P 有声 3D 宣传片（MP4 · 19.6 MB）</a></strong>
+  <img src="assets/probepilot-hero.jpg" width="100%" alt="ProbePilot 智测领航。让不会玩电子的人，拿到一块电路板，也能测得懂、控得动、修得好。">
 </p>
 
 <p align="center">
-  <img src="assets/gif_01_dualscreen_eda_linkage.gif" alt="ProbePilot × 嘉立创EDA专业版 毫秒级双屏实时联动实机录制" width="98%" />
-  <br />
-  <sub>▲ <strong>实机零滤镜录制 · 双屏毫秒级实时联动</strong>：左侧 ProbePilot 依次点击电源冷测 → 上电供电 → 纹波 → 复位沿 → UART 串口帧 → USB CC 识别，右侧嘉立创EDA专业版实时同步推镜与红/白焊盘高亮！</sub>
+  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot-v0.4.1-win64.zip">下载 Windows 版 · v0.4.1</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">90 秒演示 · MP4</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="CHANGELOG.md">更新记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
 </p>
 
-<table>
-  <tr>
-    <th width="50%" align="center">⚡ 电源（万用表）⇄ 信号（10X 示波器 CH1）自动切探头</th>
-    <th width="50%" align="center">🛡️ 防接反高危拦截 · B/C 双主题秒切 · 一键导出体检报告</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/gif_02_dmm_vs_scope_switch.gif" alt="万用表与10X示波器探头自动切换动图" width="100%" /></td>
-    <td align="center"><img src="assets/gif_03_safety_themes_report.gif" alt="防接反拦截双主题切换与一键出报告动图" width="100%" /></td>
-  </tr>
-</table>
+# ProbePilot 智测领航
 
-<p align="center">
-  <img src="assets/demo_v04_promo.gif" alt="ProbePilot v0.4.0 3D 实景演示动图" width="76%" />
-  <br />
-  <sub>▲ 20 秒 3D 宣传片动态预览：Blender 精密板卡微距 → 红/黑双表笔精准落针与光学脉冲 → 双主题旗舰工作台</sub>
-</p>
+**刚拿到一块电路板，第一笔测哪里？** 在 ProbePilot 里打开嘉立创 EDA 工程，选中一条电源轨，就能看见红黑表笔该落在哪两个焊盘。读数偏离预期时，AI 可以沿着网表列出下一步要检查的器件。
 
----
+这是嘉立创 EDA AI Agent 赛道的桌面调试工具。这里提供 Windows 公测包、操作演示和可选扩展，完整源码计划在终评阶段公开。
 
-## 1. 一键下载与 30 秒上手（免装 Python · 免装 EDA 插件 · 无硬件可直接体验）
+## 两种工作方式，按 Alt + C 切换
 
-### 下载最新版本 `v0.4.1`
-前往右侧 **[Releases 页面](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1)** 直接下载：
-* **[`ProbePilot-v0.4.1-win64.zip`](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot-v0.4.1-win64.zip)**（53.1 MB）— **Windows 64 位绿色免安装完整版**（**无需安装 Python、无需安装任何 EDA 插件**，已内置 10X 示波器/万用表双模探头切换、真实信号序列、一键首板体检报告导出、全部 5 套 AI Skills 与图像矢量化引擎，解压双击 `ProbePilot.exe` 即可 100% 正常使用！）
-  * `SHA256`: `C7601AEAF31DBBE47A197236B3E6B959B79FE77E950C42CFEDA23BF21D5B4BC9`
-* **[`ProbePilot_Douyin_Opener_20s_1080p.mp4`](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot_Douyin_Opener_20s_1080p.mp4)**（19.6 MB）— **20 秒 1080P 有声 3D 宣传片**
+### 伴随模式 · 在嘉立创 EDA 里跟着测点走
 
-### 启动步骤
-1. 将 **`ProbePilot-v0.4.1-win64.zip`** 解压到任意文件夹；
-2. **直接双击 `ProbePilot.exe`**，程序会自动启动本地服务并打开独立桌面工作台（`http://127.0.0.1:8765`）；
-   * 若本机已打开**嘉立创EDA专业版**工程，ProbePilot 会自动同步当前工程与 1:1 PCB 实图；
-   * **无实体外设也能完整体验**：内置正常 / 反接 / 短路 / 纹波 4 套确定性 Replay 仿真夹具 + 虚拟 IO 脉冲演示，加载内置演示案例或你自己的 `.epro2`/`.eprj3`/`.pdf` 即可立刻体验；
-   * 点击左上角 **📄 导出报告** 一键生成离线 HTML / 可打印 PDF / Markdown《首板硬件调试与体检报告》；点击右上角 **⚙ 设置** 可一键切换深/浅双主题并调节 **85%–145% 全局字体**。
+已经在嘉立创 EDA 专业版打开了 PCB？直接启动 ProbePilot。检测到可用的 EDA 会话后，工作台会自动同步当前工程。点击「伴随模式」，把精简后的调试面板放在 EDA 旁边，原来的画布留给你看板。
 
-> [!NOTE]
-> **Windows SmartScreen 安全提示说明**：独立打包的开源测试版 `.exe` 尚未购买商业代码签名证书，首次双击时 Windows Defender 可能弹出“已保护你的电脑”提醒，点击 **「更多信息」→「仍要运行」** 即可正常启动（每次发版均附带官方 SHA256 校验值供核对）。
+保持「自动联动」开启，点一下 **3V3 输出电压**，EDA 就会定位到对应焊盘。切换到下一个测试步骤，定位也跟着变，省去在两边反复查位号的工夫。
 
----
+![伴随模式下左侧选择测试步骤，右侧嘉立创 EDA 定位对应焊盘](assets/02_companion_eda_linkage.jpg)
 
-## 2. 全新 v0.4.0 旗舰界面与实机联调效果
+### 画布模式 · 打开工程，自动生成 PCB 视图
 
-<table>
-  <tr>
-    <th width="50%" align="center">① 方案 B · 德系钛灰暗夜仪器风（毫米标尺 + 实时波形 + 停靠 AI）</th>
-    <th width="50%" align="center">② 方案 C · 极简陶瓷亮色工程室（一键秒切 + 高对比深色 PCB 视口）</th>
-  </tr>
-  <tr>
-    <td align="center"><a href="assets/v04_ui_dark_titanium.jpg"><img src="assets/v04_ui_dark_titanium.jpg" alt="德系钛灰暗夜工业工作台" width="100%" /></a></td>
-    <td align="center"><a href="assets/v04_ui_light_ceramic.jpg"><img src="assets/v04_ui_light_ceramic.jpg" alt="极简陶瓷亮色工程室" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">③ UT61E+ 短路/反接拦截 + AI 沿网表红框溯源</th>
-    <th width="50%" align="center">④ BOM 余量体检 + 立创商城实时库存/价格平替</th>
-  </tr>
-  <tr>
-    <td align="center"><a href="assets/03_ut61e_ai_diagnosis.jpg"><img src="assets/03_ut61e_ai_diagnosis.jpg" alt="UT61E+实测报警与AI红框溯源" width="100%" /></a></td>
-    <td align="center"><a href="assets/04_lcsc_bom_substitute.jpg"><img src="assets/04_lcsc_bom_substitute.jpg" alt="立创商城实时现货平替" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">⑤ 3D 精密表笔落针与光学锁点示意</th>
-    <th width="50%" align="center">⑥ 开源验证板 <code>ProbePilot_Case02_ESP32</code> 3D 实图</th>
-  </tr>
-  <tr>
-    <td align="center"><a href="assets/v04_3d_probe_touchdown.jpg"><img src="assets/v04_3d_probe_touchdown.jpg" alt="3D精密表笔落针实景" width="100%" /></a></td>
-    <td align="center"><a href="assets/06_esp32_3d_render.jpg"><img src="assets/06_esp32_3d_render.jpg" alt="ESP32验证板3D渲染" width="100%" /></a></td>
-  </tr>
-</table>
+只有工程文件也可以开始。点「打开工程」，选择带 PCB 布局的嘉立创 EDA 工程，ProbePilot 会根据板框、器件和焊盘坐标自动绘制对应的 PCB 视图，无需手动上传板图。切换测试步骤，红黑表笔会指向对应测点。还可以切换 2D 和 3D 视角，对照手里的板子找位置。
 
-> 💡 点击任意图片可查看大图；所有展示均为本地实机运行真实截屏、嘉立创 EDA Pro V4 实时渲染画面与 Blender 3D 实景合成。
+![画布模式自动显示工程对应的 PCB 视图及表笔落点](assets/01_workbench_1to1_pcb.jpg)
 
----
+> 从伴随模式返回时，点击「展开画布」即可。若启动时没有自动同步，请确认 EDA 已打开目标工程并能通过 CLI 连接，再点「同步 EDA」。本地工程可直接生成矢量视图，1:1 渲染实图需要连接 EDA，单独打开 PDF 则显示原理图。
 
-## 3. 为什么做 ProbePilot？
+## 第一次用，先试试电源板
 
-硬件工程师和电子爱好者打样回板、或复刻开源工程时，最耗时间且最容易烧板的环节往往不是画图，而是**“上电调试与排障无从下手”**：
-* 不知道先测哪些测试点、冷测阻值/上电电压/纹波基准是多少；
-* 表笔接反、电源对地短路难以第一时间拦截；
-* MCU 引脚与外设 IO 联调反复折腾 Keil/CubeMX 环境，外设无响应时分不清是硬件焊接、驱动链路还是固件配置问题；
-* BOM 缺货或遇到扩展库换料费时，难找满足封装/耐压/电流硬约束的现货平替。
+1. 下载并解压 [Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1)，保留整个文件夹，双击 `ProbePilot.exe`。
+2. 打开「演示案例」，选择 LDO 电源板。先看 3.3 V 输出测点，再比较正常和反接示例。离线体验无需连接硬件或配置模型密钥。
+3. 切换到纹波检测，观察探头提示和目标范围。完成后导出首板报告，记录异常和待复测项。
 
-**ProbePilot（智测领航）** 把纸面原理图/PCB 直接连到你的**实验台万用表、示波器、SWD 烧录口（MCU GPIO / 外设寄存器直控）与立创商城**，并赋予内置 AI 像资深硬件工程师一样**自主查官方文档、写脚本操控嘉立创EDA并亲眼看图验收**的能力。
+> **关于版本**　下图是黑橙工作台开发预览，演示读数为模拟值。公开的 v0.4.1 使用原版界面。视频中的点灯时序是动画示意。
 
----
+![黑橙工作台开发预览，LDO 模拟读数为 3.302 V](assets/bench-preview.jpg)
 
-## 4. 核心功能一览
+## 从测点到故障排查
 
-### ① 自主全栈 AI 硬件与嘉立创EDA Agent（告别死工具打补丁）
-* **官方 API 文档实时自查 + 万能脚本执行**：内置 **`eda_doc_query`**（直连 `lceda-pro doc api`）与 **`eda_eval_js`**（安全 `--code-file` 执行引擎，内置防删白底 A4 图框与禁用自带自动布线护栏），无论是更新/重建铺铜、加泪滴、改参数/丝印、查 DRC 还是导出，AI 都能自主查文档并遇错自修。
-* **多模态画布视觉自检闭环**：内置 **`eda_capture_canvas`**，改完图静默截取原理图/PCB 实图直接回传给大模型（DeepSeek/Gemini/Claude/GPT-4o 均原生支持多模态识图）**亲眼验收并自修**，同时在聊天气泡内展示可放大缩略图。
-* **安全工程计算沙箱 + 模块化按需 Skills**：内置 **`engineering_calc`**（IPC-2221 载流线宽、分压电阻、RC 滤波与精确坐标计算）及 5 套按需加载 `skills/*/SKILL.md`（通用 CLI Agent、只读 12 项 PCB 工艺体检、原理图规范与一键美化、照图矢量化绘丝印、Gerber 交付一致性闸门）。
-* **10+ 全球主流模型一键切换**：内置 DeepSeek、通义千问 Qwen、智谱 GLM、Kimi、豆包 Doubao、MiniMax、腾讯混元、Google Gemini、Anthropic Claude、OpenAI 及本地 Ollama（静态网表前缀实现 **90%~97% KV 缓存命中**，API Key 仅存本机永不上传）。
+| 你想解决的问题 | 可以让 ProbePilot 做什么 |
+| --- | --- |
+| 表笔落在哪里？ | 从工程提取网表和坐标，在 2D、3D 视图与 EDA 画布上定位测点。 |
+| 电压和纹波怎么看？ | 根据步骤切换万用表和示波器探头提示。支持 UT61E+ 读数与部分 SCPI 示波器参数采集。 |
+| 能让 LED 闪烁吗？ | 在支持的 MCU 上用 SWD 控制 GPIO，编排输出时序，或生成可烧录的 HEX 固件。 |
+| 指令发了，灯没亮？ | 对照预期动画反馈实物状态，按引脚、限流电阻和 LED 的连接关系逐点排查。 |
+| 原器件缺货了？ | 查找库存、价格和候选料，打开数据手册，核对脚位、额定值与温区后再决定是否替换。 |
+| 维修后要复测什么？ | 用 HTML 或 Markdown 保存调试报告，也可以从浏览器打印为 PDF。 |
 
-### ② 一句话让 AI 操控真实电路板（3 根线 · 免 Keil · 零固件直控 IO）
+![从万用表切换到示波器探头的界面演示](assets/gif_02_dmm_vs_scope_switch.gif)
 
-只需用常见的 **CMSIS-DAP / DAPLink / WCH-Link / ST-Link** 把 **`SWDIO` / `SWCLK` / `GND`** 3 根线接到板子烧录口（已适配 **STM32F1 / F4 / F7 / G4 / L4 / H7**、**LKS32** 与 **ESP32 USB-串口**），**不用装 Keil / STM32CubeIDE / GCC、不用写一行 C 代码**——因为内置 AI 已经读懂了你整块板的原理图网表，直接用自然语言跟 AI 对话即可操控物理硬件：
+## 接入你的工作台
 
-| 你只需对 AI 说一句话 | ProbePilot 底层真实执行动作 |
-| :--- | :--- |
-| *“帮我读下这颗芯片，看看型号和里面有没有程序。”* | **`probe_swd_chip`**：SWD 握手读取 ARM `CPUID`、`DBGMCU_IDCODE` 与 Flash 向量表，秒报真实型号、内核架构与片内程序运行态。 |
-| *“把 PA4 拉高使能外设 / 让 PE9 输出 2Hz 脉冲，测完恢复。”* | **`control_gpio`**：**零固件、不擦 Flash**，自动开启端口 RCC 时钟、配好 GPIO 并向 32 位 **`BSRR` 原子寄存器**写电平或脉冲；说“停止”即释放并恢复原程序。 |
-| *“让 PE9 和 PE10 按 300ms 交替翻转 / 跑二进制计数激励。”* | **`run_gpio_sequence`**：自然语言直译多路毫秒时序帧，同端口单次 32 位 BSRR 原子写入，零错频、界面与实物板 **`<5ms` 锁步同步**。 |
-| *“把这套 IO 时序编译成固件烧进 Flash，拔掉下载器自己跑。”* | **`build_and_flash_gpio_firmware`**：内置纯 Python **ARM Cortex-M Thumb-1 + SysTick 裸机机器码编译器**，1 秒生成约 **230 字节 `.hex`** 经 SWD 烧入 Flash 并复位脱机运行（也支持 `flash_firmware` 直接烧已有 `.hex`/`.bin`）。 |
-| *“别停板子原程序，测一下 PE9 实际频率 / 读下寄存器。”* | **`monitor_gpio_pin` + `read/write_swd_memory`**：无侵入高速采样 `IDR` 实测频率与占空比；安全读写 32 位外设寄存器并回读校验。 |
+![工作台与嘉立创 EDA 同步高亮焊盘](assets/gif_01_dualscreen_eda_linkage.gif)
 
-* **防炸板硬安全护栏**：纯电源/模拟板自动拦截一切 SWD 操作（`NO_MCU_DETECTED`）；底层硬拦截 Flash 控制/选项字节危险地址写入，绝不让 AI 把芯片写锁变砖；未接实物烧录器时自动优雅降级为同频虚拟仿真模式。
-
-### ③ 电源（万用表）⇄ 信号（示波器）双模探头 + 一键首板体检报告
-* **电源与信号严格分治**：冷测与直流供电自动展示 **红/黑万用表双表笔 + UT61E+ USB-HID 实时读数（防接反/防短路高危拦截）**；切到电源纹波、复位沿（`ESP_EN`/`NRST`）、启动电平（`ESP_BOOT`/`BOOT0`）、串口帧（`UART_TX`）、`USB_CC1` 或 MCU IO 时，自动切换 **10X 黄环示波器 CH1 探头 + 鳄鱼地夹 + 深色示波器波形屏**，并按人体工学避开密脚 Type-C 自动落针 0603 电阻/按键/排针大焊盘。
-* **一键导出《首板硬件调试与体检报告》**：自动汇总测试台账、防反接/短路拦截记录、BOM 工程余量体检、SWD 激励、EDA 审板与 AI 排障结论及内嵌 1:1 PCB 实图，一键导出离线 **HTML（支持直接打印 PDF）** 与 **Markdown** 交付文档。
-* **B/C 双主题旗舰工作台 + 全格式兼容**：德系钛灰暗夜仪器 ⇄ 极简陶瓷亮色工程室一键切换，支持 **85%–145% 全局字体缩放**、伴随驾驶舱（`Alt+C`）及 `.epro2` / `.epru` / `.epro` / `.eprj3` / 通用 PDF / 在线 EDA 会话实时同步。
-
-### ④ BOM 方案余量体检 + 立创商城实时现货平替
-* 自动体检电容耐压降额、限流电流、LDO 压差裕量与扩展库换料费提醒；
-* **立创实时现货检索**：免开 EDA 也能秒查实时库存、参考单价、基础库/扩展库标识与原厂 PDF 数据手册；自动拦截封装/耐压/电流不兼容器件，支持 **一键跳转立创商城查价下单** 与 **一键挂载到嘉立创EDA鼠标直接放置**。
-
----
+| 目标 | 准备 |
+| --- | --- |
+| 打开本地工程 | 选择「打开工程」，载入嘉立创 EDA 工程或 PDF 原理图。PDF 可识别范围取决于图纸内容。 |
+| 与 EDA 双向联动 | 打开嘉立创 EDA 专业版工程。如需扩展桥，在「高级 → 扩展管理器 → 导入扩展」选择 [probepilot-bridge.eext](releases/probepilot-bridge.eext)。 |
+| 连接仪器 | 确认驱动、仪表模式和通道。未连接时可用演示案例，回放结果只用于演示。 |
+| 使用 AI | 在「AI 模型」选择服务商并配置自己的密钥，或连接本地 Ollama。未配置时可以使用离线故障树。 |
 
 <details>
-<summary><strong>⚡ 进阶可选：导入 <code>.eext</code> 极速联动扩展（不装亦可 100% 正常使用，点此展开）</strong></summary>
+<summary><b>模型接入预设与验证进度</b></summary>
 
-<br />
+| 接入方式 | 预设 |
+| --- | --- |
+| OpenAI 兼容接口 | DeepSeek、通义千问、智谱、Kimi、豆包、MiniMax、腾讯混元、OpenAI |
+| 独立接口 | Google Gemini、Anthropic Claude |
+| 本地推理 | Ollama |
 
-ProbePilot 默认直接通过嘉立创官方 `lceda-pro` CLI 联动，**完全不需要安装任何扩展即可使用全部功能**。  
-如果你希望将点击步骤同步 EDA 高亮的响应进一步压缩至 **`<50ms`**，并开启“在嘉立创 EDA 中点选器件反向同步回工作台”的双向联动，可按需导入随包附带的 [`probepilot-bridge.eext`](releases/probepilot-bridge.eext)（`SHA256`: `B1406B9A120F2D0712E1D973F11DF2B38697AB1FAF7EE0FCD7CDFD0C69F187D3`）：
-
-1. 打开嘉立创EDA专业版 → 顶部菜单 **「高级」→「扩展管理器」** → **「导入扩展」** → 选择安装包 `extension/` 目录里的 `probepilot-bridge.eext`；
-2. 启用 **「ProbePilot 智测领航」** 并勾选 **「外部交互权限」**（仅连接本机 `127.0.0.1:8765`）；
-3. 开启后工作台右上角显示 **`🧩 插件直连`**，点击调试步骤瞬间同步 EDA 画布。
+以上为内置连接预设。模型可用性取决于账户和服务配置，同版本多厂商横评仍在准备中。
 
 </details>
 
----
+<details>
+<summary><b>查看异常回放与报告导出</b></summary>
 
-## 5. 更新日志与迭代计划
+![反接示例与首板调试报告](assets/gif_03_safety_themes_report.gif)
 
-完整版本迭代记录见 **[CHANGELOG.md](CHANGELOG.md)**：
-* ✅ `v0.1.0` — 工程解析、安全测试规划、UT61E+ 直连、SWD MCU GPIO 直控与桌面工作台
-* ✅ `v0.2.0` — 伴随驾驶舱模式、免 Keil ARM 裸机编烧、立创实时现货平替闭环、`.eext` 毫秒级直连、97% KV 缓存流式 AI 副驾
-* ✅ `v0.3.0` — 严格只读在线 PCB 工程审板体检（P0/P1/P2）、DRC 拥堵 2 次熔断、无网络丝印自由绘图与按需领域规范库
-* ✅ `v0.4.0` — 自主全栈嘉立创 EDA Agent 内核（文档自查 + 万能脚本 + 视觉自检 + 计算沙箱）、全新 B/C 双主题旗舰 UI、全局字体缩放与设置中心、原生多模态照图绘丝印、原理图一键规范美化与 20 秒 1080P 3D 宣传片
-* ✅ **`v0.4.1`（当前最新）** — **电源（万用表）⇄ 信号（10X 示波器 CH1）探头与仪表屏双模自动切换、真实关键信号序列自动发现、一键导出《首板硬件调试与体检报告》（HTML/PDF/MD）、AI Agent 规范工具层收敛与防循环熔断**
-* 🔄 `v0.5.0`（开发中）— 泰克实时示波器大窗镜像与按测点自动配表、10+ 全球模型最新型号与流式协议补齐、3 套开源验证板卡全闭环与终评完整开源发布
+</details>
 
----
+## 开发进度
 
-## 6. 关注抖音实机日更与体验交流
+- **已发布**　v0.4.1 提供双探头引导、关键信号识别、首板报告和 EDA 工具调用。
+- **正在验证**　黑橙启动页和工作台、示波器波形采集、回放测点匹配、替代料参数校验。
+- **计划交付**　STM32、ESP32、LDO 三套实板验证记录，以及统一版本的模型横评与完整源码。
 
-项目每天持续更新真机实测与开发进度，欢迎抖音搜索 **`75585365048`** 或扫码关注 **「X的AI硬件怪物房」**，也欢迎在 GitHub [Issues](https://github.com/X-NB-C/ProbePilot-/issues) 提需求与反馈建议：
+提交 [Issue](https://github.com/X-NB-C/ProbePilot-/issues) 时，请附上版本、板卡型号、操作步骤和脱敏截图。请勿上传密钥或未授权公开的工程。
 
-<p align="center">
-  <img src="assets/douyin_qr.jpg" alt="抖音扫码关注 X的AI硬件怪物房（抖音号：75585365048）" width="240" />
-  <br />
-  <strong>🎵 抖音号：<code>75585365048</code>（X的AI硬件怪物房）</strong>
-</p>
-
----
-
-## 7. 致谢与参考（Acknowledgments）
-
-* **嘉立创EDA专业版官方 CLI API 与文档**：感谢嘉立创EDA团队开放 `lceda-pro` CLI 与 `cli-for-ai` 自动化体系，使桌面自主硬件 Agent 得以与原生工程深度联动。
-* **PCB 工程审板与画图规范思路参考**：ProbePilot 辅助扩展中的只读工程体检分级（P0/P1/P2）、盘中孔/悬空死端等工艺核查维度、DRC 拥堵 2 次熔断及按需领域规范查询等工程思路，参考并受益于社区作者 `staystrongluo-eng` 的开源项目 [`staystrongluo-eng/lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill)。该部分为 ProbePilot 整体功能中的轻量辅助模块，相关在线实时检测与 CLI 交互代码均由 ProbePilot 独立重新设计实现。
-
----
-
-## License
-
-MIT License
+## 交流与演示
+
+欢迎抖音搜索 **`75585365048`** 或扫码关注 **「X的AI硬件怪物房」**，也欢迎在 GitHub [Issues](https://github.com/X-NB-C/ProbePilot-/issues) 提需求与反馈建议：
+
+<p align="center">
+  <img src="assets/douyin_qr.jpg" alt="抖音扫码关注 X的AI硬件怪物房（抖音号：75585365048）" width="240" />
+  <br />
+  <strong>🎵 抖音号：<code>75585365048</code>（X的AI硬件怪物房）</strong>
+</p>
+
+---
+
+## 致谢与参考
+
+* **嘉立创EDA专业版官方 CLI API 与文档**：感谢嘉立创EDA团队开放 `lceda-pro` CLI 与 `cli-for-ai` 自动化体系，使桌面自主硬件 Agent 得以与原生工程深度联动。
+* **PCB 工程审板与画图规范思路参考**：ProbePilot 辅助扩展中的只读工程体检分级（P0/P1/P2）、盘中孔/悬空死端等工艺核查维度、DRC 拥堵 2 次熔断及按需领域规范查询等工程思路，参考并受益于社区作者 `staystrongluo-eng` 的开源项目 [`staystrongluo-eng/lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill)。该部分为 ProbePilot 整体功能中的轻量辅助模块，相关在线实时检测与 CLI 交互代码均由 ProbePilot 独立重新设计实现。
+
+---
+
+## License
+
+MIT License
