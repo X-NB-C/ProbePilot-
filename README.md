@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot-v0.4.1-win64.zip">下载 Windows 版 · v0.4.1</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">90 秒演示 · MP4</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="CHANGELOG.md">更新记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
+  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot-v0.4.1-win64.zip">下载 Windows 版 · v0.4.1</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">90 秒演示 · MP4</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本迭代记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
 </p>
 
 # ProbePilot 智测领航
@@ -12,21 +12,23 @@
 
 这是嘉立创 EDA AI Agent 赛道的桌面调试工具。这里提供 Windows 公测包、操作演示和可选扩展，完整源码计划在终评阶段公开。
 
+> **版本说明**　下方截图、动图和 [90 秒演示](releases/ProbePilot-90s.mp4) 展示黑橙开发预览版。当前公开下载的 v0.4.1 沿用原界面。示例使用内置 LDO 板图、离线读数及器件库，点灯为时序示意。[中文字幕](releases/ProbePilot-90s.srt)
+
 ## 两种工作方式，按 Alt + C 切换
 
 ### 伴随模式 · 在嘉立创 EDA 里跟着测点走
 
 已经在嘉立创 EDA 专业版打开了 PCB？直接启动 ProbePilot。检测到可用的 EDA 会话后，工作台会自动同步当前工程。点击「伴随模式」，把精简后的调试面板放在 EDA 旁边，原来的画布留给你看板。
 
-保持「自动联动」开启，点一下 **3V3 输出电压**，EDA 就会定位到对应焊盘。切换到下一个测试步骤，定位也跟着变，省去在两边反复查位号的工夫。
+保持「自动推镜定位」开启，点一下「输出电压」，EDA 就会定位到对应焊盘。切换测试步骤，定位也跟着变。下图是伴随面板的离线示例，左侧标出 3V3 测点 TP1.1 和地线参考点 C2.2，右侧可向助手提问。
 
-![伴随模式下左侧选择测试步骤，右侧嘉立创 EDA 定位对应焊盘](assets/02_companion_eda_linkage.jpg)
+![黑橙伴随模式，左侧列出测点和仪表，右侧显示本地助手回复](assets/orange-companion.jpg)
 
 ### 画布模式 · 打开工程，自动生成 PCB 视图
 
 只有工程文件也可以开始。点「打开工程」，选择带 PCB 布局的嘉立创 EDA 工程，ProbePilot 会根据板框、器件和焊盘坐标自动绘制对应的 PCB 视图，无需手动上传板图。切换测试步骤，红黑表笔会指向对应测点。还可以切换 2D 和 3D 视角，对照手里的板子找位置。
 
-![画布模式自动显示工程对应的 PCB 视图及表笔落点](assets/01_workbench_1to1_pcb.jpg)
+![黑橙画布模式下的 LDO 电源板、表笔落点与目标电压](assets/orange-canvas.jpg)
 
 > 从伴随模式返回时，点击「展开画布」即可。若启动时没有自动同步，请确认 EDA 已打开目标工程并能通过 CLI 连接，再点「同步 EDA」。本地工程可直接生成矢量视图，1:1 渲染实图需要连接 EDA，单独打开 PDF 则显示原理图。
 
@@ -36,9 +38,7 @@
 2. 打开「演示案例」，选择 LDO 电源板。先看 3.3 V 输出测点，再比较正常和反接示例。离线体验无需连接硬件或配置模型密钥。
 3. 切换到纹波检测，观察探头提示和目标范围。完成后导出首板报告，记录异常和待复测项。
 
-> **关于版本**　下图是黑橙工作台开发预览，演示读数为模拟值。公开的 v0.4.1 使用原版界面。视频中的点灯时序是动画示意。
-
-![黑橙工作台开发预览，LDO 模拟读数为 3.302 V](assets/bench-preview.jpg)
+![黑橙工作台从 2D 切到 3D，并切换输入和输出测点](assets/orange-probes.gif)
 
 ## 从测点到故障排查
 
@@ -51,11 +51,9 @@
 | 原器件缺货了？ | 查找库存、价格和候选料，打开数据手册，核对脚位、额定值与温区后再决定是否替换。 |
 | 维修后要复测什么？ | 用 HTML 或 Markdown 保存调试报告，也可以从浏览器打印为 PDF。 |
 
-![从万用表切换到示波器探头的界面演示](assets/gif_02_dmm_vs_scope_switch.gif)
+![输出电压与纹波测量之间切换，对照正常与超限读数](assets/orange-scope.gif)
 
 ## 接入你的工作台
-
-![工作台与嘉立创 EDA 同步高亮焊盘](assets/gif_01_dualscreen_eda_linkage.gif)
 
 | 目标 | 准备 |
 | --- | --- |
@@ -80,37 +78,46 @@
 <details>
 <summary><b>查看异常回放与报告导出</b></summary>
 
-![反接示例与首板调试报告](assets/gif_03_safety_themes_report.gif)
+![反接、纹波超限及调试报告的离线示例](assets/orange-replay.gif)
 
 </details>
 
-## 开发进度
+## 版本迭代记录
 
-- **已发布**　v0.4.1 提供双探头引导、关键信号识别、首板报告和 EDA 工具调用。
-- **正在验证**　黑橙启动页和工作台、示波器波形采集、回放测点匹配、替代料参数校验。
-- **计划交付**　STM32、ESP32、LDO 三套实板验证记录，以及统一版本的模型横评与完整源码。
+| 日期 | 版本 | 主要变化 |
+| --- | --- | --- |
+| 2026-12-21 | **黑橙开发预览** | 新启动页和工作台，顶部切换测试步骤，集中显示读数与趋势。更新画布、伴随模式和异常回放演示。 |
+| 2026-12-18 | **[v0.4.1](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1) · 当前公测版** | 万用表与示波器探头随步骤切换，自动发现关键信号，支持首板报告导出，并限制 AI 重复调用工具。 |
+| 2026-12-18 | **v0.4.0** | AI 可查询 EDA 接口文档、执行脚本、检查画布。新增双主题、字体缩放、图片转丝印与原理图美化。 |
+| 2026-12-17 | **v0.3.0** | 增加 PCB 分级审查、DRC 重复失败保护、丝印绘制与设计规范查询。 |
+| 2026-12-15 | **v0.2.0** | 加入伴随模式、EDA 扩展桥、免 Keil 固件生成与烧录、立创现货平替、流式 AI 对话。 |
+| 2026-12-12 | **v0.1.0** | 首个桌面原型，支持工程解析、测试计划、UT61E+ 读数和 SWD 引脚控制。 |
+
+[完整更新日志](CHANGELOG.md) · [历史发行包](https://github.com/X-NB-C/ProbePilot-/releases)
+
+**v0.5.0 计划**　继续验证示波器波形采集与测点配置，完善回放匹配和替代料参数校验，补齐三套实板记录与同版本模型横评。
 
 提交 [Issue](https://github.com/X-NB-C/ProbePilot-/issues) 时，请附上版本、板卡型号、操作步骤和脱敏截图。请勿上传密钥或未授权公开的工程。
 
-## 交流与演示
-
-欢迎抖音搜索 **`75585365048`** 或扫码关注 **「X的AI硬件怪物房」**，也欢迎在 GitHub [Issues](https://github.com/X-NB-C/ProbePilot-/issues) 提需求与反馈建议：
-
-<p align="center">
-  <img src="assets/douyin_qr.jpg" alt="抖音扫码关注 X的AI硬件怪物房（抖音号：75585365048）" width="240" />
-  <br />
-  <strong>🎵 抖音号：<code>75585365048</code>（X的AI硬件怪物房）</strong>
-</p>
-
----
-
-## 致谢与参考
-
-* **嘉立创EDA专业版官方 CLI API 与文档**：感谢嘉立创EDA团队开放 `lceda-pro` CLI 与 `cli-for-ai` 自动化体系，使桌面自主硬件 Agent 得以与原生工程深度联动。
-* **PCB 工程审板与画图规范思路参考**：ProbePilot 辅助扩展中的只读工程体检分级（P0/P1/P2）、盘中孔/悬空死端等工艺核查维度、DRC 拥堵 2 次熔断及按需领域规范查询等工程思路，参考并受益于社区作者 `staystrongluo-eng` 的开源项目 [`staystrongluo-eng/lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill)。该部分为 ProbePilot 整体功能中的轻量辅助模块，相关在线实时检测与 CLI 交互代码均由 ProbePilot 独立重新设计实现。
-
----
-
-## License
-
-MIT License
+## 交流与演示
+
+欢迎抖音搜索 **`75585365048`** 或扫码关注 **「X的AI硬件怪物房」**，也欢迎在 GitHub [Issues](https://github.com/X-NB-C/ProbePilot-/issues) 提需求与反馈建议：
+
+<p align="center">
+  <img src="assets/douyin_qr.jpg" alt="抖音扫码关注 X的AI硬件怪物房（抖音号：75585365048）" width="240" />
+  <br />
+  <strong>🎵 抖音号：<code>75585365048</code>（X的AI硬件怪物房）</strong>
+</p>
+
+---
+
+## 致谢与参考
+
+* **嘉立创EDA专业版官方 CLI API 与文档**：感谢嘉立创EDA团队开放 `lceda-pro` CLI 与 `cli-for-ai` 自动化体系，使桌面自主硬件 Agent 得以与原生工程深度联动。
+* **PCB 工程审板与画图规范思路参考**：ProbePilot 辅助扩展中的只读工程体检分级（P0/P1/P2）、盘中孔/悬空死端等工艺核查维度、DRC 拥堵 2 次熔断及按需领域规范查询等工程思路，参考并受益于社区作者 `staystrongluo-eng` 的开源项目 [`staystrongluo-eng/lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill)。该部分为 ProbePilot 整体功能中的轻量辅助模块，相关在线实时检测与 CLI 交互代码均由 ProbePilot 独立重新设计实现。
+
+---
+
+## License
+
+MIT License
