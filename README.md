@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.1/ProbePilot-v0.4.1-win64.zip">下载 Windows 版 · v0.4.1</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">90 秒演示 · MP4</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本迭代记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
+  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip">下载 Windows 版 · v0.4.2</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">90 秒演示 · MP4</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本迭代记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
 </p>
 
 # ProbePilot 智测领航
@@ -12,7 +12,7 @@
 
 这是嘉立创 EDA AI Agent 赛道的桌面调试工具。这里提供 Windows 公测包、操作演示和可选扩展，完整源码计划在终评阶段公开。
 
-> **版本说明**　下方截图、动图和 [90 秒演示](releases/ProbePilot-90s.mp4) 展示黑橙开发预览版。当前公开下载的 v0.4.1 沿用原界面。示例使用内置 LDO 板图、离线读数及器件库，点灯为时序示意。[中文字幕](releases/ProbePilot-90s.srt)
+> **v0.4.2 已发布**　下载后可直接体验下方截图和 [90 秒演示](releases/ProbePilot-90s.mp4) 中的黑橙工作台。演示使用内置 LDO 板图、离线读数及器件库，点灯为时序示意。[中文字幕](releases/ProbePilot-90s.srt) · [更新说明](releases/v0.4.2/notes.md)
 
 ## 两种工作方式，按 Alt + C 切换
 
@@ -34,7 +34,7 @@
 
 ## 第一次用，先试试电源板
 
-1. 下载并解压 [Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1)，保留整个文件夹，双击 `ProbePilot.exe`。
+1. 下载并解压 [Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.2)，保留同目录的 `_internal` 文件夹，双击 `ProbePilot.exe`。
 2. 打开「演示案例」，选择 LDO 电源板。先看 3.3 V 输出测点，再比较正常和反接示例。离线体验无需连接硬件或配置模型密钥。
 3. 切换到纹波检测，观察探头提示和目标范围。完成后导出首板报告，记录异常和待复测项。
 
@@ -86,8 +86,8 @@
 
 | 日期 | 版本 | 主要变化 |
 | --- | --- | --- |
-| 2026-12-21 | **黑橙开发预览** | 新启动页和工作台，顶部切换测试步骤，集中显示读数与趋势。更新画布、伴随模式和异常回放演示。 |
-| 2026-12-18 | **[v0.4.1](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1) · 当前公测版** | 万用表与示波器探头随步骤切换，自动发现关键信号，支持首板报告导出，并限制 AI 重复调用工具。 |
+| 2026-12-21 | **[v0.4.2](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.2) · 当前公测版** | 新启动页和工作台，顶部切换测试步骤，集中显示读数与趋势。更新画布、伴随模式和异常回放演示。 |
+| 2026-12-18 | **[v0.4.1](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1)** | 万用表与示波器探头随步骤切换，自动发现关键信号，支持首板报告导出，并限制 AI 重复调用工具。 |
 | 2026-12-18 | **v0.4.0** | AI 可查询 EDA 接口文档、执行脚本、检查画布。新增双主题、字体缩放、图片转丝印与原理图美化。 |
 | 2026-12-17 | **v0.3.0** | 增加 PCB 分级审查、DRC 重复失败保护、丝印绘制与设计规范查询。 |
 | 2026-12-15 | **v0.2.0** | 加入伴随模式、EDA 扩展桥、免 Keil 固件生成与烧录、立创现货平替、流式 AI 对话。 |

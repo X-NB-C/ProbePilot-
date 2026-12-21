@@ -4,13 +4,16 @@
 
 ---
 
-## 黑橙工作台开发预览（2026-12-21）
+## v0.4.2（2026-12-21）— 黑橙工作台与启动页
 
-本次更新展示开发中的桌面界面，公开 Windows 安装包仍为 v0.4.1。
+[下载 Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip) · [校验文件](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip.sha256) · [完整说明](releases/v0.4.2/notes.md)
 
 - 启动页显示设备检测状态，可按 Esc 跳过。工作台顶部集中展示调试步骤，右侧对照目标值、读数与趋势。
 - 首页补充画布模式和伴随模式的操作说明与实图，支持按 Alt + C 在两种布局之间切换。
 - [90 秒演示](releases/ProbePilot-90s.mp4) 与 [中文字幕](releases/ProbePilot-90s.srt) 展示内置示例、仪表切换、异常回放、器件检索和报告导出。
+- 工作台底栏显示版本号，发行包内附离线 HTML 预览和可选 EDA 扩展。
+
+通过 28 项离线单测、界面检查和三个示例工程的启动验证。本次未复测真实仪器或在线模型。混合回放、自动选点、异常测频和替代料校验仍需人工复核。
 
 ## v0.4.1（2026-12-18）— 电源/示波器双模探头切换、真实信号序列、一句话 AI 控真板与一键出体检报告
 
