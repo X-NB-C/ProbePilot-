@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip">下载 Windows 版 · v0.4.2</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">90 秒演示 · MP4</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本迭代记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
+  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip">下载 Windows 公测版 · v0.4.2</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">v0.4.2 操作演示</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本迭代记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
 </p>
 
 # ProbePilot 智测领航
@@ -14,7 +14,11 @@
 
 这是嘉立创 EDA AI Agent 赛道的桌面调试工具。这里提供 Windows 公测包、操作演示和可选扩展，完整源码计划在终评阶段公开。
 
-> **v0.4.2 已发布**　下载后可直接体验下方截图和 [90 秒演示](releases/ProbePilot-90s.mp4) 中的黑橙工作台。演示使用内置 LDO 板图、离线读数及器件库，点灯为时序示意。[中文字幕](releases/ProbePilot-90s.srt) · [更新说明](releases/v0.4.2/notes.md)
+**当前下载为 [v0.4.2](releases/v0.4.2/notes.md)。** 下图是正在开发的 UI 03，新增的三栏工作台、连续抓波和双仪表快照将在后续版本提供。想按现有安装包操作，请看 [v0.4.2 演示](releases/ProbePilot-90s.mp4) 和 [中文字幕](releases/ProbePilot-90s.srt)。
+
+![UI 03 开发预览，左侧定位 Rev C 电源板测点，中间显示 CH1 波形，右侧打开 AI 助手](assets/ui03-workbench.png)
+
+*开发版界面使用测试数据。图中的仪表连接状态、读数和判定仅供演示。*
 
 ## 一句话让 AI 操控真实电路板
 
@@ -32,7 +36,37 @@ ProbePilot 根据网表查找 LED 对应的 GPIO 和有效电平，通过 SWD �
 
 AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的器件和走线。需要改图时，建议先在工程副本中调整原理图或添加丝印，再回读结果并运行原生检查。
 
-## 两种工作方式，按 Alt + C 切换
+## UI 03 开发预览
+
+打开顶栏的 **AI 助手**，或按 `Ctrl + I`。宽屏上，板图、仪表和对话各占一栏，拖动分隔线可调宽度。小屏可以在板图和仪表之间切换，也可以把助手移到第二块屏幕。
+
+### 在对话里读表、抓波
+
+以无 MCU 的 LDO Rev C 电源板为例，沿着 3.3 V 输出测点走一遍。以下截图均为开发版演示。
+
+| 第一步 · 读万用表 | 第二步 · 看示波器 |
+| --- | --- |
+| ![助手读取 UT61E+ 并显示测量快照](assets/ui03-meter.png) | ![助手抓取 TBS2104B 的 CH1 波形并显示测量快照](assets/ui03-scope.png) |
+| 选「输出电压」，对照板图找到 TP1 和 TP2。点击「读万用表」，核对 UT61E+ 的模式、单位和读数。 | 选「3V3 纹波检测」，从 TBS2104B 的 CH1 到 CH4 中任选一路连续查看。点「抓取波形」可取得新帧。 |
+
+**要分析眼前这一帧？** 点「AI 诊断」，预览选定帧的统计摘要，确认后再发送。分析期间不会重新抓波。测量条件与当前步骤不符时，先按提示核对耦合和带宽。
+
+### 把测量依据带进报告
+
+核对探头位置后，点「写入并预览报告」。导出时可附上万用表读数和波形快照。每个测点保留当前判定对应的快照，复测会替换旧记录，切换工程前请先导出。
+
+<details>
+<summary>查看带万用表和示波器快照的报告</summary>
+
+![报告预览展示两个测点对应的仪表快照，支持 Markdown、HTML 与打印 PDF](assets/ui03-report.png)
+
+</details>
+
+## v0.4.2 使用指南
+
+以下界面与操作说明对应当前 Windows 公测包。
+
+**两种工作方式，按 Alt + C 切换**
 
 ### 伴随模式 · 在嘉立创 EDA 里跟着测点走
 
@@ -113,7 +147,7 @@ AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的
 
 [完整更新日志](CHANGELOG.md) · [历史发行包](https://github.com/X-NB-C/ProbePilot-/releases)
 
-**v0.5.0 计划**　继续验证示波器波形采集与测点配置，完善回放匹配和替代料参数校验，补齐三套实板记录与同版本模型横评。
+**后续计划**　继续验证不同测点下的波形采集与诊断，完善回放匹配和替代料参数校验，补齐三套实板记录与同版本模型横评。
 
 提交 [Issue](https://github.com/X-NB-C/ProbePilot-/issues) 时，请附上版本、板卡型号、操作步骤和脱敏截图。请勿上传密钥或未授权公开的工程。
 

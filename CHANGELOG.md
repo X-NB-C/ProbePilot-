@@ -4,6 +4,16 @@
 
 ---
 
+## 开发中 · UI 03
+
+[查看工作台和报告截图](README.md#ui-03-开发预览) · 当前可下载的 Windows 公测版仍为 v0.4.2。
+
+- 内置 LDO 电源板更新至 Rev C，增加 5 V、3V3 和 GND 测点引导。
+- AI 助手移至顶栏，支持三栏布局、分隔线拖动、独立窗口和按工程保存的本地文字会话。
+- 助手可检测仪器、读取 UT61E+、抓取 TBS2104B 波形。示波器支持选择单个通道连续查看、暂停和锁定。
+- 选定测量摘要可在发送前预览并移除。确认测点后，可将仪表快照附在报告里。
+- 通过 48 项自动化测试和两套界面检查。界面回归使用测试仪表数据。Rev C 尚未完成打样和带载实测。
+
 ## v0.4.2（2026-12-21）— 黑橙工作台与启动页
 
 [下载 Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip) · [校验文件](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip.sha256) · [完整说明](releases/v0.4.2/notes.md)
