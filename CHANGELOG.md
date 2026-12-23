@@ -4,9 +4,9 @@
 
 ---
 
-## 开发中 · UI 03
+## v0.4.3（2026-12-23）— 仪器联调与 AI 工作台
 
-[查看工作台和报告截图](README.md#ui-03-开发预览) · 当前可下载的 Windows 公测版仍为 v0.4.2。
+[下载 Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.3/ProbePilot-v0.4.3-win64.zip) · [更新说明及校验值](releases/v0.4.3/notes.md) · [工作台和报告截图](README.md#ui-03-工作台)
 
 - 内置 LDO 电源板更新至 Rev C，增加 5 V、3V3 和 GND 测点引导。
 - AI 助手移至顶栏，支持三栏布局、分隔线拖动、独立窗口和按工程保存的本地文字会话。

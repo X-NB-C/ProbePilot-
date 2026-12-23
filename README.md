@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.2/ProbePilot-v0.4.2-win64.zip">下载 Windows 公测版 · v0.4.2</a></b>　 · 　<a href="releases/ProbePilot-90s.mp4">v0.4.2 操作演示</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本迭代记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
+  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.3/ProbePilot-v0.4.3-win64.zip">下载 Windows 公测版 · v0.4.3</a></b>　 · 　<a href="releases/v0.4.3/notes.md">新版说明</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本迭代记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
 </p>
 
 # ProbePilot 智测领航
@@ -14,11 +14,11 @@
 
 这是嘉立创 EDA AI Agent 赛道的桌面调试工具。这里提供 Windows 公测包、操作演示和可选扩展，完整源码计划在终评阶段公开。
 
-**当前下载为 [v0.4.2](releases/v0.4.2/notes.md)。** 下图是正在开发的 UI 03，新增的三栏工作台、连续抓波和双仪表快照将在后续版本提供。想按现有安装包操作，请看 [v0.4.2 演示](releases/ProbePilot-90s.mp4) 和 [中文字幕](releases/ProbePilot-90s.srt)。
+**[v0.4.3 已发布](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.3)**　按 Ctrl + I 打开 AI 助手，在同一张工作台上定位测点、看波形、读万用表，并把确认过的仪表快照写入报告。[更新说明](releases/v0.4.3/notes.md) · [SHA-256 校验文件](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.4.3/ProbePilot-v0.4.3-win64.zip.sha256)
 
-![UI 03 开发预览，左侧定位 Rev C 电源板测点，中间显示 CH1 波形，右侧打开 AI 助手](assets/ui03-workbench.png)
+![UI 03 工作台，左侧定位 Rev C 电源板测点，中间显示 CH1 波形，右侧打开 AI 助手](assets/ui03-workbench.png)
 
-*开发版界面使用测试数据。图中的仪表连接状态、读数和判定仅供演示。*
+*v0.4.3 界面使用测试数据。图中的仪表连接状态、读数和判定仅供演示。*
 
 ## 一句话让 AI 操控真实电路板
 
@@ -36,13 +36,13 @@ ProbePilot 根据网表查找 LED 对应的 GPIO 和有效电平，通过 SWD �
 
 AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的器件和走线。需要改图时，建议先在工程副本中调整原理图或添加丝印，再回读结果并运行原生检查。
 
-## UI 03 开发预览
+## UI 03 工作台
 
 打开顶栏的 **AI 助手**，或按 `Ctrl + I`。宽屏上，板图、仪表和对话各占一栏，拖动分隔线可调宽度。小屏可以在板图和仪表之间切换，也可以把助手移到第二块屏幕。
 
 ### 在对话里读表、抓波
 
-以无 MCU 的 LDO Rev C 电源板为例，沿着 3.3 V 输出测点走一遍。以下截图均为开发版演示。
+以无 MCU 的 LDO Rev C 电源板为例，沿着 3.3 V 输出测点走一遍。以下截图使用 v0.4.3 和测试仪表数据。
 
 | 第一步 · 读万用表 | 第二步 · 看示波器 |
 | --- | --- |
@@ -62,9 +62,9 @@ AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的
 
 </details>
 
-## v0.4.2 使用指南
+## v0.4.3 使用指南
 
-以下界面与操作说明对应当前 Windows 公测包。
+将 ZIP 完整解压到新目录，保留 `_internal`、`cases` 和 `hardware`。如使用 TBS2104B，请先安装可用的 64 位 VISA 驱动。
 
 **两种工作方式，按 Alt + C 切换**
 
@@ -72,38 +72,30 @@ AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的
 
 已经在嘉立创 EDA 专业版打开了 PCB？直接启动 ProbePilot。检测到可用的 EDA 会话后，工作台会自动同步当前工程。点击「伴随模式」，把精简后的调试面板放在 EDA 旁边，原来的画布留给你看板。
 
-保持「自动推镜定位」开启，点一下「输出电压」，EDA 就会定位到对应焊盘。切换测试步骤，定位也跟着变。下图是伴随面板的离线示例，左侧标出 3V3 测点 TP1.1 和地线参考点 C2.2，右侧可向助手提问。
-
-![黑橙伴随模式，左侧列出测点和仪表，右侧显示本地助手回复](assets/orange-companion.jpg)
+保持「自动推镜定位」开启，点一下「输出电压」，EDA 就会定位到对应焊盘。切换测试步骤，定位也跟着变。Rev C 电源板的 3V3 输出测点为 TP1，参考地为 TP2。
 
 ### 画布模式 · 打开工程，自动生成 PCB 视图
 
 只有工程文件也可以开始。点「打开工程」，选择带 PCB 布局的嘉立创 EDA 工程，ProbePilot 会根据板框、器件和焊盘坐标自动绘制对应的 PCB 视图，无需手动上传板图。切换测试步骤，红黑表笔会指向对应测点。还可以切换 2D 和 3D 视角，对照手里的板子找位置。
 
-![黑橙画布模式下的 LDO 电源板、表笔落点与目标电压](assets/orange-canvas.jpg)
-
 > 从伴随模式返回时，点击「展开画布」即可。若启动时没有自动同步，请确认 EDA 已打开目标工程并能通过 CLI 连接，再点「同步 EDA」。本地工程可直接生成矢量视图，1:1 渲染实图需要连接 EDA，单独打开 PDF 则显示原理图。
 
 ## 第一次用，先试试电源板
 
-1. 下载并解压 [Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.2)，保留同目录的 `_internal` 文件夹，双击 `ProbePilot.exe`。
+1. 下载并解压 [Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.3)，保留同目录的 `_internal` 文件夹，双击 `ProbePilot.exe`。
 2. 打开「演示案例」，选择 LDO 电源板。先看 3.3 V 输出测点，再比较正常和反接示例。离线体验无需连接硬件或配置模型密钥。
 3. 切换到纹波检测，观察探头提示和目标范围。完成后导出首板报告，记录异常和待复测项。
-
-![黑橙工作台从 2D 切到 3D，并切换输入和输出测点](assets/orange-probes.gif)
 
 ## 从测点到故障排查
 
 | 你想解决的问题 | 可以让 ProbePilot 做什么 |
 | --- | --- |
 | 表笔落在哪里？ | 从工程提取网表和坐标，在 2D、3D 视图与 EDA 画布上定位测点。 |
-| 电压和纹波怎么看？ | 根据步骤切换万用表和示波器探头提示。支持 UT61E+ 读数与部分 SCPI 示波器参数采集。 |
+| 电压和纹波怎么看？ | 根据步骤切换万用表和示波器探头提示。支持 UT61E+ 读数与 TBS2104B 单通道连续采集。 |
 | 能让 LED 闪烁吗？ | 在支持的 MCU 上用 SWD 控制 GPIO，编排输出时序，或生成可烧录的 HEX 固件。 |
 | 指令发了，灯没亮？ | 对照预期动画反馈实物状态，按引脚、限流电阻和 LED 的连接关系逐点排查。 |
 | 原器件缺货了？ | 查找库存、价格和候选料，打开数据手册，核对脚位、额定值与温区后再决定是否替换。 |
 | 维修后要复测什么？ | 用 HTML 或 Markdown 保存调试报告，也可以从浏览器打印为 PDF。 |
-
-![输出电压与纹波测量之间切换，对照正常与超限读数](assets/orange-scope.gif)
 
 ## 接入你的工作台
 
@@ -112,7 +104,7 @@ AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的
 | 打开本地工程 | 选择「打开工程」，载入嘉立创 EDA 工程或 PDF 原理图。PDF 可识别范围取决于图纸内容。 |
 | 与 EDA 双向联动 | 打开嘉立创 EDA 专业版工程。如需扩展桥，在「高级 → 扩展管理器 → 导入扩展」选择 [probepilot-bridge.eext](releases/probepilot-bridge.eext)。 |
 | 连接仪器 | 确认驱动、仪表模式和通道。未连接时可用演示案例，回放结果只用于演示。 |
-| 使用 AI | 在「AI 模型」选择服务商并配置自己的密钥，或连接本地 Ollama。未配置时可以使用离线故障树。 |
+| 使用 AI | 从「设置」进入模型管理，选择服务商并配置自己的密钥，或连接本地 Ollama。未配置时可以使用离线故障树。 |
 
 <details>
 <summary><b>模型接入预设与验证进度</b></summary>
@@ -128,7 +120,9 @@ AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的
 </details>
 
 <details>
-<summary><b>查看异常回放与报告导出</b></summary>
+<summary><b>查看历史演示 · v0.4.2</b></summary>
+
+[90 秒演示](releases/ProbePilot-90s.mp4) · [中文字幕](releases/ProbePilot-90s.srt)
 
 ![反接、纹波超限及调试报告的离线示例](assets/orange-replay.gif)
 
@@ -138,7 +132,8 @@ AI 可查询本机 CLI 接口文档，编写并执行脚本，检查画布上的
 
 | 日期 | 版本 | 主要变化 |
 | --- | --- | --- |
-| 2026-12-21 | **[v0.4.2](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.2) · 当前公测版** | 新启动页和工作台，顶部切换测试步骤，集中显示读数与趋势。更新画布、伴随模式和异常回放演示。 |
+| 2026-12-23 | **[v0.4.3](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.3) · 当前公测版** | UI 03 三栏工作台、AI 操作仪器、TBS2104B 实时波形、报告快照和 LDO Rev C。 |
+| 2026-12-21 | **[v0.4.2](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.2)** | 新启动页和工作台，顶部切换测试步骤，集中显示读数与趋势。更新画布、伴随模式和异常回放演示。 |
 | 2026-12-18 | **[v0.4.1](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1)** | 万用表与示波器探头随步骤切换，自动发现关键信号，支持首板报告导出，并限制 AI 重复调用工具。 |
 | 2026-12-18 | **v0.4.0** | AI 可查询 EDA 接口文档、执行脚本、检查画布。新增双主题、字体缩放、图片转丝印与原理图美化。 |
 | 2026-12-17 | **v0.3.0** | 增加 PCB 分级审查、DRC 重复失败保护、丝印绘制与设计规范查询。 |
