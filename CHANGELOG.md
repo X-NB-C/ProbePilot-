@@ -4,6 +4,15 @@
 
 ---
 
+## v0.5.1（2026-12-25）— Tektronix TBS1000C 全系实机适配与 12 大模型升级
+
+[下载 Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.1/ProbePilot-v0.5.1-win64.zip) · [更新说明及校验值](releases/v0.5.1/notes.md)
+
+- **Tektronix TBS1000C 全系原生适配（真机验收）**：兼容双通道 `TBS1052C / 1072C / 1102C / 1202C` 与 2/4 通道 `TBS2000B`；自动识别型号并收缩通道选项；内置系统 VISA + WinUSB（`pyvisa-py` + `libusb-1.0.dll`）双后端免重装驱动。
+- **修正 TBS1000C 波形采集与真实同屏显示**：针对 `TBS1102C` 实机固件 `DATA:WIDTH 2` 字节序缺陷改用原生 8-bit 传输；波形屏与导出快照默认按示波器真实 8 格 `V/div` 同屏绘制，并新增「⊞ 同屏 / 🔍 放大」一键切换。
+- **12 家大模型全协议加固 & 模型配置内置 AI 助手**：更新 12 厂商至最新模型 ID（含 `deepseek-flash`、`glm-5.4`、`k3.2-flash`、`qwen3.7-plus` 等）；补齐 Gemini/Anthropic 真 SSE 流式、参数自动降级重试、在线 `/models` 拉取与一键批量测通；将「⚙ 模型配置」整合至 AI 助手第 3 标签页并内置 11 家官方正版 SVG Logo。
+- **验证与精简**：全仓 **89 项自动化测试**与 `TBS1102C` 真机实采通过，Windows 绿色包体积精简至 `22.7 MB` 并通过独立解压启动校验。
+
 ## v0.5.0（2026-12-24）— AI 自主调试模式（确定性状态机 + AI 混合决策）
 
 [下载 Windows 64 位绿色版](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.0/ProbePilot-v0.5.0-win64.zip) · [更新说明及校验值](releases/v0.5.0/notes.md) · [自主调试界面预览](README.md#v050-重磅发布--ai-自主调试模式)

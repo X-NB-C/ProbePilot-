@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.0/ProbePilot-v0.5.0-win64.zip">下载 Windows 64 位绿色版 · v0.5.0</a></b>　 · 　<a href="releases/v0.5.0/notes.md">v0.5.0 更新说明</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
+  <b><a href="https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.1/ProbePilot-v0.5.1-win64.zip">下载 Windows 64 位绿色版 · v0.5.1</a></b>　 · 　<a href="releases/v0.5.1/notes.md">v0.5.1 更新说明</a>　 · 　<a href="releases/probepilot-bridge.eext">EDA 扩展</a>　 · 　<a href="#版本迭代记录">版本记录</a>　 · 　<a href="https://github.com/X-NB-C/ProbePilot-/issues">反馈问题</a>
 </p>
 
 # ProbePilot 智测领航
@@ -16,9 +16,17 @@
 
 ---
 
-## v0.5.0 重磅发布 · AI 自主调试模式
+## v0.5.1 最新更新 · Tektronix TBS1000C 全系实机适配与 12 大模型升级
 
-**[v0.5.0 已发布](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.5.0)** · [完整更新说明](releases/v0.5.0/notes.md) · [SHA-256 校验文件](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.0/ProbePilot-v0.5.0-win64.zip.sha256)
+**[v0.5.1 已发布](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.5.1)** · [完整更新说明](releases/v0.5.1/notes.md) · [SHA-256 校验文件](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.1/ProbePilot-v0.5.1-win64.zip.sha256)
+
+- **Tektronix TBS1000C 全系原生适配（双通道实机验收）**：兼容 `TBS1052C / 1072C / 1102C / 1202C`（自动收缩为 `CH1/CH2`）与 `TBS2000B` 全系；内置系统 VISA + WinUSB（`pyvisa-py` + `libusb`）双后端免重装驱动；针对 TBS1000C 固件改用原生 8-bit 传输避免负值翻转；默认按示波器真实 8 格 `V/div` 量程 1:1 同屏渲染，并新增 **`⊞ 同屏` / `🔍 放大`** 一键切换。
+- **12 大模型全协议升级 & 模型配置内置 AI 助手**：全量更新 DeepSeek / 通义 / 智谱 GLM-5.4 / Kimi K3.2 / 豆包 / MiniMax / 混元 / Gemini / Claude / OpenAI / Ollama / 自定义端点至最新模型 ID；补齐 Gemini & Claude 真 SSE 流式、参数自动降级重试、在线 `/models` 拉取与一键批量测通；将「⚙ 模型配置」整合进 AI 助手第 3 标签页并内置 11 家官方正版 SVG Logo。
+- **绿色包精简加速**：体积从 `54.7 MB` 精简至 **`22.7 MB`**，全仓 **89 项自动化测试**通过。
+
+---
+
+## v0.5.0 核心能力 · AI 自主调试模式
 
 按 `Ctrl + I` 打开右侧 **AI 助手**，顶部切换 **`[ 自由对话 | ✦ 自主调试 ]`**。底层采用 **方案 C（确定性状态机 + AI 混合决策）**：AI 负责理解电路、制定计划与推理排查，程序负责权限边界（L0–L4）、测点校验、仪器采集与证据留存。
 
@@ -76,14 +84,14 @@ ProbePilot 根据网表定位 GPIO 与有效电平，通过 SWD 直接控制引�
 
 ## 快速上手（3 分钟体验，无需硬件）
 
-1. 下载并完整解压 **[ProbePilot-v0.5.0-win64.zip](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.0/ProbePilot-v0.5.0-win64.zip)**（保留 `_internal`、`cases`、`hardware`、`extension` 目录），双击 **`ProbePilot.exe`**。
+1. 下载并完整解压 **[ProbePilot-v0.5.1-win64.zip](https://github.com/X-NB-C/ProbePilot-/releases/download/v0.5.1/ProbePilot-v0.5.1-win64.zip)**（保留 `_internal`、`cases`、`hardware`、`extension` 目录），双击 **`ProbePilot.exe`**。
 2. 点击顶部 **`演示案例`** → 选择 **`无 MCU 精密 LDO 电源板（Rev C）`**，在 2D/3D 视图中点击不同测点观察表笔自动落位。
 3. 点击右上角 **`AI 助手`** → 切到 **`✦ 自主调试`** → 点击 **`✦ 开始自主调试`**：
    - 点 **`为什么测这里？`** 查看新手五维原理卡片；
    - 点底部 **`故障演练`** 的 **`欠压1.8V`** / **`DC耦合复核`**，或输入 **`U1 发热比较严重`**，零风险体验动态排查分支与安全暂停；
    - 点击 **`查看报告`** 一键预览/导出离线首板报告。
 
-> **接入真实实验台**：插上 **UT61E+**（USB-HID 免驱）或 **Tektronix TBS2104B**（需本机 64 位 VISA 驱动），在「设置」中填入 DeepSeek / 通义千问 / 智谱 / Kimi / Gemini / Claude / OpenAI / 本地 Ollama 密钥即可真机联调。密钥与调试记忆保存在 `%APPDATA%\ProbePilot\`，绝不写入工程目录。
+> **接入真实实验台**：插上 **UT61E+**（USB-HID 免驱）或 **Tektronix TBS1000C / TBS2000B 示波器**（兼容 NI-VISA 与 WinUSB 双驱动），在 AI 助手「⚙ 模型配置」中填入 DeepSeek / 通义千问 / 智谱 / Kimi / Gemini / Claude / OpenAI / 本地 Ollama 密钥即可真机联调。密钥与调试记忆保存在 `%APPDATA%\ProbePilot\`，绝不写入工程目录。
 
 ### 两种工作台模式（按 `Alt + C` 切换）
 - **画布模式**：打开本地 `.epro2` / `.eprj3` / `.pdf` 即可自动渲染 2D/3D PCB 视图与表笔位置。
@@ -130,7 +138,8 @@ ProbePilot 根据网表定位 GPIO 与有效电平，通过 SWD 直接控制引�
 
 | 日期 | 版本 | 主要变化 |
 | --- | --- | --- |
-| 2026-12-24 | **[v0.5.0](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.5.0) · 当前公测版** | **AI 自主调试模式（方案 C）**：电路拓扑分析、四态证据台账、定性故障假设、异常动态分支、「为什么测这里？」、中途安全干预、四级自主度、三层 SQLite 记忆库与 9 大验收场景（78/78 测试通过）。 |
+| 2026-12-25 | **[v0.5.1](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.5.1) · 当前公测版** | **TBS1000C 全系示波器实机适配 & 12 大模型升级**：VISA + WinUSB 双后端、原生 8-bit 修正固件字节序、真实 8 格 `V/div` 同屏量程与「同屏/放大」切换；12 厂商最新模型 ID、Gemini/Claude 真 SSE、在线拉模型、AI 助手内置模型配置与官方 SVG 图标（89/89 测试通过，包体精简至 22.7 MB）。 |
+| 2026-12-24 | **[v0.5.0](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.5.0)** | **AI 自主调试模式（方案 C）**：电路拓扑分析、四态证据台账、定性故障假设、异常动态分支、「为什么测这里？」、中途安全干预、四级自主度、三层 SQLite 记忆库与 9 大验收场景（78/78 测试通过）。 |
 | 2026-12-23 | **[v0.4.3](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.3)** | UI 03 三栏工作台、AI 操作仪器、TBS2104B 实时波形、报告快照和 LDO Rev C。 |
 | 2026-12-21 | **[v0.4.2](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.2)** | 新启动页和工作台，顶部切换测试步骤，集中显示读数与趋势。 |
 | 2026-12-18 | **[v0.4.1](https://github.com/X-NB-C/ProbePilot-/releases/tag/v0.4.1)** | 万用表与示波器探头随步骤切换，自动发现关键信号，一键导出首板报告。 |
